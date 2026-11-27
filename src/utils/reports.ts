@@ -15,6 +15,10 @@ export interface RoadReport {
   accuracy: number;
   createdAt: number;
   expiresAt: number;
+  stoppedForMs?: number;
+  nearestHotspotId?: string;
+  /** @deprecated Legacy alias kept for reading previously saved local reports. */
+  durationStoppedMs?: number;
   source: 'stop_prompt';
 }
 
@@ -140,4 +144,23 @@ export function formatReportRemaining(
   return remHours === 0
     ? `Expires in ${days} d`
     : `Expires in ${days} d ${remHours} h`;
+}
+
+export function formatStoppedDuration(
+  durationMs: number | null | undefined
+): string {
+  if (typeof durationMs !== 'number' || !Number.isFinite(durationMs) || durationMs < 0) {
+    return '—';
+  }
+  const totalSeconds = Math.round(durationMs / 1000);
+  if (totalSeconds < 60) {
+    return `${totalSeconds} s`;
+  }
+  const mins = Math.round(durationMs / MINUTE_MS);
+  if (mins < 60) {
+    return `${mins} min`;
+  }
+  const hours = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return remMins === 0 ? `${hours} h` : `${hours} h ${remMins} min`;
 }

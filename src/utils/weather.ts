@@ -16,6 +16,7 @@ export interface LocalityWeather {
   windSpeed: number | null;
   weatherCode: number | null;
   isDay: number | null;
+  rainPast3hMm: number | null;
   rainNowMm: number | null;
   rainNext3hMm: number | null;
   rainChanceNext3h: number | null;
@@ -77,6 +78,7 @@ export function buildWeatherUrl(localities: readonly Locality[]): string {
     current:
       'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day',
     hourly: 'precipitation,precipitation_probability',
+    past_days: '1',
     forecast_days: '2',
     timezone: 'Asia/Kolkata',
   });
@@ -136,12 +138,26 @@ function parseSingleEntry(
   const currentHourIndex =
     hourKey !== null ? hourlyTimes.findIndex((t) => t === hourKey) : -1;
 
+  let rainPast3hMm: number | null = null;
   let rainNowMm: number | null = null;
   let rainNext3hMm: number | null = null;
   let rainChanceNext3h: number | null = null;
 
   if (currentHourIndex !== -1) {
     rainNowMm = toFiniteNumber(hourlyPrecip[currentHourIndex]);
+
+    let past3Sum = 0;
+    let hasPast3Value = false;
+    for (let offset = 1; offset <= 3; offset++) {
+      const idx = currentHourIndex - offset;
+      if (idx < 0) continue;
+      const val = toFiniteNumber(hourlyPrecip[idx]);
+      if (val !== null) {
+        past3Sum += val;
+        hasPast3Value = true;
+      }
+    }
+    rainPast3hMm = hasPast3Value ? Math.round(past3Sum * 100) / 100 : null;
 
     let next3Sum = 0;
     let hasNext3Value = false;
@@ -172,6 +188,7 @@ function parseSingleEntry(
     windSpeed: toFiniteNumber(current?.wind_speed_10m),
     weatherCode: toFiniteNumber(current?.weather_code),
     isDay: toFiniteNumber(current?.is_day),
+    rainPast3hMm,
     rainNowMm,
     rainNext3hMm,
     rainChanceNext3h,

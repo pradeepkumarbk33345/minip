@@ -1,11 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import {
   ROAD_REPORT_META,
   RoadReport,
   formatReportAge,
   formatReportRemaining,
+  formatStoppedDuration,
 } from '../utils/reports';
+import { useOverlayInsets } from './layout/MapOverlayLayout';
 
 const REPORT_PANE_NAME = 'reportPane';
 const REPORT_PANE_Z_INDEX = '390';
@@ -13,6 +15,7 @@ const REPORT_PANE_Z_INDEX = '390';
 interface ReportLayerProps {
   map: L.Map | null;
   reports: RoadReport[];
+  visible: boolean;
   nowTick: number;
 }
 
@@ -52,6 +55,15 @@ function buildReportPopupElement(
   expiresEl.textContent = formatReportRemaining(report.expiresAt, now);
 
   metaGroup.append(reportedEl, expiresEl);
+
+  const stoppedMs = report.stoppedForMs ?? report.durationStoppedMs;
+  if (stoppedMs !== undefined) {
+    const stoppedEl = document.createElement('p');
+    stoppedEl.className = 'report-popup-line';
+    stoppedEl.textContent = `Stopped for ${formatStoppedDuration(stoppedMs)}`;
+    metaGroup.append(stoppedEl);
+  }
+
   container.append(metaGroup);
 
   const sourceEl = document.createElement('p');
@@ -62,14 +74,45 @@ function buildReportPopupElement(
   return container;
 }
 
-export function ReportLayer({ map, reports, nowTick }: ReportLayerProps) {
+export function ReportLayer({
+  map,
+  reports,
+  visible,
+  nowTick,
+}: ReportLayerProps) {
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const markersByIdRef = useRef<Map<string, L.CircleMarker>>(new Map());
   const paneRef = useRef<HTMLElement | null>(null);
+  const [mapZoom, setMapZoom] = useState<number>(() => (map ? map.getZoom() : 12));
+  const overlayInsets = useOverlayInsets();
+  const overlayInsetsRef = useRef(overlayInsets);
 
-  // Set up dedicated reportPane (zIndex 390) above routePane (380) and below user GPS dot (overlayPane 400)
+  useEffect(() => {
+    overlayInsetsRef.current = overlayInsets;
+    for (const marker of markersByIdRef.current.values()) {
+      const popup = marker.getPopup();
+      if (popup) {
+        popup.options.autoPanPaddingTopLeft = L.point(
+          overlayInsets.paddingTopLeft[0],
+          overlayInsets.paddingTopLeft[1]
+        );
+        popup.options.autoPanPaddingBottomRight = L.point(
+          overlayInsets.paddingBottomRight[0],
+          overlayInsets.paddingBottomRight[1]
+        );
+      }
+    }
+  }, [overlayInsets]);
+
+  // Set up dedicated reportPane (zIndex 390) above hotspotPane (386) and below user GPS dot (overlayPane 400)
   useEffect(() => {
     if (!map) return;
+
+    setMapZoom(map.getZoom());
+    const handleZoomEnd = () => {
+      setMapZoom(map.getZoom());
+    };
+    map.on('zoomend', handleZoomEnd);
 
     let pane = map.getPane(REPORT_PANE_NAME);
     if (!pane) {
@@ -78,10 +121,11 @@ export function ReportLayer({ map, reports, nowTick }: ReportLayerProps) {
     pane.style.zIndex = REPORT_PANE_Z_INDEX;
     paneRef.current = pane;
 
-    const layerGroup = L.layerGroup().addTo(map);
+    const layerGroup = L.layerGroup();
     layerGroupRef.current = layerGroup;
 
     return () => {
+      map.off('zoomend', handleZoomEnd);
       layerGroup.clearLayers();
       layerGroup.removeFrom(map);
       markersByIdRef.current.clear();
@@ -93,14 +137,34 @@ export function ReportLayer({ map, reports, nowTick }: ReportLayerProps) {
     };
   }, [map]);
 
-  // Sync active road report markers without duplicates
+  // Sync active road report markers without duplicates; below zoom 13 show only accident and waterlogging
   useEffect(() => {
     const layerGroup = layerGroupRef.current;
     if (!map || !layerGroup) return;
 
+    if (!visible) {
+      if (map.hasLayer(layerGroup)) {
+        layerGroup.removeFrom(map);
+      }
+      return;
+    }
+
+    if (!map.hasLayer(layerGroup)) {
+      layerGroup.addTo(map);
+    }
+
+    const showAllTypes = mapZoom >= 13;
     const activeIds = new Set<string>();
 
     for (const report of reports) {
+      if (
+        !showAllTypes &&
+        report.reason !== 'accident' &&
+        report.reason !== 'waterlogging'
+      ) {
+        continue;
+      }
+
       activeIds.add(report.id);
       const meta = ROAD_REPORT_META[report.reason];
       const existingMarker = markersByIdRef.current.get(report.id);
@@ -135,6 +199,14 @@ export function ReportLayer({ map, reports, nowTick }: ReportLayerProps) {
         marker.bindPopup(buildReportPopupElement(report, nowTick), {
           maxWidth: 260,
           closeButton: true,
+          autoPanPaddingTopLeft: L.point(
+            overlayInsetsRef.current.paddingTopLeft[0],
+            overlayInsetsRef.current.paddingTopLeft[1]
+          ),
+          autoPanPaddingBottomRight: L.point(
+            overlayInsetsRef.current.paddingBottomRight[0],
+            overlayInsetsRef.current.paddingBottomRight[1]
+          ),
         });
 
         marker.addTo(layerGroup);
@@ -148,7 +220,7 @@ export function ReportLayer({ map, reports, nowTick }: ReportLayerProps) {
         markersByIdRef.current.delete(id);
       }
     }
-  }, [map, reports, nowTick]);
+  }, [map, reports, visible, mapZoom, nowTick]);
 
   return null;
 }

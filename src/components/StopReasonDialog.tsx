@@ -117,7 +117,7 @@ export function StopReasonDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[1200] flex items-end justify-center bg-slate-950/20 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[1400] flex items-end justify-center bg-slate-950/20 p-0 sm:items-center sm:p-4"
       data-testid="stop-reason-backdrop"
     >
       <div

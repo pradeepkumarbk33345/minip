@@ -35,6 +35,7 @@ test('buildWeatherUrl builds a single batched Open-Meteo request URL', () => {
     url.searchParams.get('hourly'),
     'precipitation,precipitation_probability'
   );
+  assert.equal(url.searchParams.get('past_days'), '1');
   assert.equal(url.searchParams.get('forecast_days'), '2');
   assert.equal(url.searchParams.get('timezone'), 'Asia/Kolkata');
 });
@@ -53,14 +54,16 @@ test('parseWeatherResponse handles multi-location JSON array and computes hourly
       },
       hourly: {
         time: [
+          '2026-11-27T11:00',
+          '2026-11-27T12:00',
           '2026-11-27T13:00',
           '2026-11-27T14:00',
           '2026-11-27T15:00',
           '2026-11-27T16:00',
           '2026-11-27T17:00',
         ],
-        precipitation: [0.0, 1.8, 2.5, 4.0, 1.2],
-        precipitation_probability: [10, 65, 80, 90, 50],
+        precipitation: [3.2, 6.4, 2.0, 1.8, 2.5, 4.0, 1.2],
+        precipitation_probability: [60, 70, 40, 65, 80, 90, 50],
       },
     },
     {
@@ -91,12 +94,14 @@ test('parseWeatherResponse handles multi-location JSON array and computes hourly
   assert.equal(parsed[0].windSpeed, 12.4);
   assert.equal(parsed[0].weatherCode, 61);
   assert.equal(parsed[0].isDay, 1);
+  assert.equal(parsed[0].rainPast3hMm, 11.6); // 3.2 + 6.4 + 2.0
   assert.equal(parsed[0].rainNowMm, 1.8);
   assert.equal(parsed[0].rainNext3hMm, 7.7); // 2.5 + 4.0 + 1.2
   assert.equal(parsed[0].rainChanceNext3h, 90); // max(65, 80, 90, 50)
   assert.equal(parsed[0].observedAt, '2026-11-27T14:15');
 
   assert.equal(parsed[1].locality.id, 'koramangala');
+  assert.equal(parsed[1].rainPast3hMm, null);
   assert.equal(parsed[1].rainNowMm, 0);
   assert.equal(parsed[1].rainNext3hMm, 0.4);
   assert.equal(parsed[1].rainChanceNext3h, 45);

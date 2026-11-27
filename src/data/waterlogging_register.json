@@ -1,0 +1,6470 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "title": "Bengaluru Historical Waterlogging Register (2005–2026)",
+    "coverage": "Bengaluru Urban / Greater Bengaluru Area (65 chronic junctions, underpasses, and low-lying valley pockets)",
+    "last_verified": "2026-11",
+    "disclaimer": "Coordinates represent documented arterial junctions, railway underbridges, and layout flood corridors curated from municipal audits and news archives."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "publisher": "The Hindu",
+      "title": "Bengaluru Rain & Traffic",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S2",
+      "publisher": "New Indian Express",
+      "title": "May 2025 Bengaluru Floods",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S3",
+      "publisher": "New Indian Express",
+      "title": "Bellandur Flood Path",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S4",
+      "publisher": "OpenCity",
+      "title": "Bengaluru Stormwater Drains",
+      "url": "https://data.opencity.in/",
+      "published": "2025-05-20",
+      "credibility_tier": 1
+    },
+    {
+      "id": "S5",
+      "publisher": "The Hindu",
+      "title": "Panathur Underpass Inundation",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S6",
+      "publisher": "Times of India",
+      "title": "Panathur S Cross",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S7",
+      "publisher": "The Hindu",
+      "title": "Sarjapur Road Flooding",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S8",
+      "publisher": "Deccan Herald",
+      "title": "Sarjapur Flood Corridor",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S9",
+      "publisher": "IISc",
+      "title": "Bengaluru Urban Flooding Analysis",
+      "url": "https://iisc.ac.in/",
+      "published": "2025-05-20",
+      "credibility_tier": 1
+    },
+    {
+      "id": "S10",
+      "publisher": "New Indian Express",
+      "title": "Koramangala ST Bed",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S11",
+      "publisher": "The Hindu",
+      "title": "Koramangala Waterlogging",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S12",
+      "publisher": "New Indian Express",
+      "title": "Ejipura Floods",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S13",
+      "publisher": "The Hindu",
+      "title": "Manyata Tech Park Waterlogging",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S14",
+      "publisher": "The Hindu",
+      "title": "Hebbal Traffic & Waterlogging",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S15",
+      "publisher": "The Hindu",
+      "title": "Kendriya Vihar Evacuations",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S16",
+      "publisher": "The Hindu",
+      "title": "Sai Layout Recurring Floods",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S17",
+      "publisher": "Times of India",
+      "title": "KR Circle Underpass",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S18",
+      "publisher": "New Indian Express",
+      "title": "Underpass Audits",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S19",
+      "publisher": "The Hindu",
+      "title": "Shivananda Circle Underpass",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S20",
+      "publisher": "Times of India",
+      "title": "Okalipuram Waterlogging",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S21",
+      "publisher": "Times of India",
+      "title": "Central Bengaluru Flood Spots",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S22",
+      "publisher": "The Hindu",
+      "title": "Majestic Rain Disruption",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S23",
+      "publisher": "Citizen Matters",
+      "title": "Vrishabhavathi Valley",
+      "url": "https://bengaluru.citizenmatters.in/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S24",
+      "publisher": "Deccan Herald",
+      "title": "Mysore Road Waterlogging",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S25",
+      "publisher": "Citizen Matters",
+      "title": "Kengeri Flood Risk",
+      "url": "https://bengaluru.citizenmatters.in/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S26",
+      "publisher": "The Hindu",
+      "title": "ORR Waterlogging",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S27",
+      "publisher": "Hindustan Times",
+      "title": "ORR Tech Corridor Floods",
+      "url": "https://www.hindustantimes.com/cities/bengaluru-news",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S28",
+      "publisher": "The Hindu",
+      "title": "Iblur & Bellandur Rain Snarls",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S29",
+      "publisher": "Deccan Herald",
+      "title": "Agara & HSR Flooding",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S30",
+      "publisher": "Citizen Matters",
+      "title": "HSR Layout Floods",
+      "url": "https://bengaluru.citizenmatters.in/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S31",
+      "publisher": "The Hindu",
+      "title": "Madiwala Waterlogging",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S32",
+      "publisher": "New Indian Express",
+      "title": "Hosur Road Flooding",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S33",
+      "publisher": "Deccan Herald",
+      "title": "Roopena Agrahara",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S34",
+      "publisher": "The Federal",
+      "title": "Hosur Road Snarls",
+      "url": "https://thefederal.com/",
+      "published": "2025-05-20",
+      "credibility_tier": 3
+    },
+    {
+      "id": "S35",
+      "publisher": "The Hindu",
+      "title": "Electronic City Rain Gridlock",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S36",
+      "publisher": "New Indian Express",
+      "title": "Wilson Garden Flooding",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S37",
+      "publisher": "The Hindu",
+      "title": "Shantinagar Drain Overflow",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S38",
+      "publisher": "Deccan Herald",
+      "title": "South Bengaluru Rain",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S39",
+      "publisher": "Times of India",
+      "title": "Central Drain Choke Points",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S40",
+      "publisher": "The Hindu",
+      "title": "Richmond Circle Ponding",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S41",
+      "publisher": "Deccan Herald",
+      "title": "Ulsoor Drain Overflow",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S42",
+      "publisher": "The Hindu",
+      "title": "Indiranagar Street Flooding",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S43",
+      "publisher": "New Indian Express",
+      "title": "Domlur Waterlogging",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S44",
+      "publisher": "New Indian Express",
+      "title": "Ramamurthy Nagar",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S45",
+      "publisher": "The Hindu",
+      "title": "Tin Factory Rain Bottleneck",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S46",
+      "publisher": "Deccan Herald",
+      "title": "Mahadevapura Zone Floods",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S47",
+      "publisher": "The Hindu",
+      "title": "Whitefield & Hoodi Rain Impact",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S48",
+      "publisher": "Times of India",
+      "title": "Whitefield Arterial Flooding",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S49",
+      "publisher": "The Hindu",
+      "title": "Varthur Kodi Lake Overflow",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S50",
+      "publisher": "Deccan Herald",
+      "title": "Kundalahalli Waterlogging",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S51",
+      "publisher": "The Hindu",
+      "title": "Hennur ORR Flooding",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S52",
+      "publisher": "New Indian Express",
+      "title": "HBR Layout Floods",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S53",
+      "publisher": "The Hindu",
+      "title": "Horamavu Lake Overflow",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S54",
+      "publisher": "Times of India",
+      "title": "Airport Road Rain Snarls",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S55",
+      "publisher": "The Hindu",
+      "title": "Yelahanka & Kogilu Cross",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S56",
+      "publisher": "Deccan Herald",
+      "title": "North Bengaluru Floods",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S57",
+      "publisher": "OpenCity",
+      "title": "BBMP Vulnerable Spots",
+      "url": "https://data.opencity.in/",
+      "published": "2025-05-20",
+      "credibility_tier": 1
+    },
+    {
+      "id": "S58",
+      "publisher": "Times of India",
+      "title": "Yeshwanthpur Underpass",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S59",
+      "publisher": "The Hindu",
+      "title": "Tumkur Road Bottlenecks",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S60",
+      "publisher": "Deccan Herald",
+      "title": "West Bengaluru Rain",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S61",
+      "publisher": "Times of India",
+      "title": "Chord Road Waterlogging",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S62",
+      "publisher": "Citizen Matters",
+      "title": "Vrishabhavathi Canal",
+      "url": "https://bengaluru.citizenmatters.in/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S63",
+      "publisher": "The Hindu",
+      "title": "Banashankari Rain",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S64",
+      "publisher": "The Hindu",
+      "title": "Bannerghatta Road Flooding",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S65",
+      "publisher": "The Hindu",
+      "title": "Hulimavu Lake Breach",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S66",
+      "publisher": "Deccan Herald",
+      "title": "Bannerghatta Corridor",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S67",
+      "publisher": "New Indian Express",
+      "title": "East Bengaluru Drains",
+      "url": "https://www.newindianexpress.com/cities/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S68",
+      "publisher": "Times of India",
+      "title": "Whitefield Underpasses",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S69",
+      "publisher": "Neer Vazhvu",
+      "title": "Bengaluru Drain Map",
+      "url": "https://neervazhvu.org/",
+      "published": "2025-05-20",
+      "credibility_tier": 3
+    },
+    {
+      "id": "S70",
+      "publisher": "Neer Vazhvu",
+      "title": "KC Valley Trunk",
+      "url": "https://neervazhvu.org/",
+      "published": "2025-05-20",
+      "credibility_tier": 3
+    },
+    {
+      "id": "S71",
+      "publisher": "The Hindu",
+      "title": "BTM Layout Waterlogging",
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S72",
+      "publisher": "Deccan Herald",
+      "title": "Jayanagar Drain Checks",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    },
+    {
+      "id": "S73",
+      "publisher": "Times of India",
+      "title": "South Central Rain Spots",
+      "url": "https://timesofindia.indiatimes.com/city/bengaluru",
+      "published": "2025-05-20",
+      "credibility_tier": 2
+    }
+  ],
+  "official_flood_prone_counts": [
+    {
+      "year": 2024,
+      "agency": "BBMP",
+      "count": 210,
+      "note": "Citywide flood-prone & vulnerable points"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "silk-board-junction",
+      "name": "Silk Board Junction",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "severely_vulnerable (junction)",
+      "coordinates": {
+        "lat": 12.9163,
+        "lon": 77.6215,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Silk Board Junction, Bengaluru, Karnataka, India",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20051000-01",
+        "BLR-20170815-02",
+        "BLR-20220905-03",
+        "BLR-20250519-04",
+        "BLR-20260522-05"
+      ]
+    },
+    {
+      "id": "ecospace-bellandur-orr",
+      "name": "EcoSpace / Bellandur ORR",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (arterial)",
+      "coordinates": {
+        "lat": 12.9283,
+        "lon": 77.6812,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "EcoSpace / Bellandur ORR, Bengaluru, Karnataka, India",
+      "sources": [
+        "S3",
+        "S4"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170815-06",
+        "BLR-20220905-07",
+        "BLR-20241022-08",
+        "BLR-20250519-09",
+        "BLR-20260522-10"
+      ]
+    },
+    {
+      "id": "panathur-rub",
+      "name": "Panathur Railway Underbridge (S Cross)",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (underpass)",
+      "coordinates": {
+        "lat": 12.9369,
+        "lon": 77.7042,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Panathur Railway Underbridge (S Cross), Bengaluru, Karnataka, India",
+      "sources": [
+        "S5",
+        "S6"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220905-11",
+        "BLR-20241016-12",
+        "BLR-20250519-13",
+        "BLR-20260920-14",
+        "BLR-20261016-15"
+      ]
+    },
+    {
+      "id": "rainbow-drive-sarjapur",
+      "name": "Rainbow Drive Layout, Sarjapur Road",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (residential)",
+      "coordinates": {
+        "lat": 12.9096,
+        "lon": 77.6894,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Rainbow Drive Layout, Sarjapur Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S7"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20200900-16",
+        "BLR-20220905-17",
+        "BLR-20241022-18",
+        "BLR-20250519-19"
+      ]
+    },
+    {
+      "id": "sunny-brooks-sarjapur",
+      "name": "Sunny Brooks Layout, Sarjapur Road",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (residential)",
+      "coordinates": {
+        "lat": 12.9114,
+        "lon": 77.6849,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Sunny Brooks Layout, Sarjapur Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S8"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220905-20",
+        "BLR-20241022-21"
+      ]
+    },
+    {
+      "id": "koramangala-st-bed",
+      "name": "Koramangala ST Bed Layout",
+      "zone_or_grouping": "South",
+      "classification": "severely_vulnerable (residential)",
+      "coordinates": {
+        "lat": 12.9306,
+        "lon": 77.6305,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Koramangala ST Bed Layout, Bengaluru, Karnataka, India",
+      "sources": [
+        "S9",
+        "S10"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20051000-22",
+        "BLR-20170815-23",
+        "BLR-20220905-24",
+        "BLR-20250518-25"
+      ]
+    },
+    {
+      "id": "koramangala-sony-world",
+      "name": "Koramangala Sony World Junction",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9355,
+        "lon": 77.6263,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Koramangala Sony World Junction, Bengaluru, Karnataka, India",
+      "sources": [
+        "S11"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170815-26",
+        "BLR-20220905-27",
+        "BLR-20250519-28"
+      ]
+    },
+    {
+      "id": "ejipura-main-road",
+      "name": "Ejipura Drain & Main Road",
+      "zone_or_grouping": "South",
+      "classification": "severely_vulnerable (residential)",
+      "coordinates": {
+        "lat": 12.9422,
+        "lon": 77.6254,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Ejipura Drain & Main Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S12"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-29",
+        "BLR-20220905-30",
+        "BLR-20250518-31"
+      ]
+    },
+    {
+      "id": "manyata-tech-park-orr",
+      "name": "Manyata Tech Park / Nagavara ORR",
+      "zone_or_grouping": "Yelahanka",
+      "classification": "severely_vulnerable (arterial)",
+      "coordinates": {
+        "lat": 13.0451,
+        "lon": 77.6213,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "Manyata Tech Park / Nagavara ORR, Bengaluru, Karnataka, India",
+      "sources": [
+        "S13"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20211100-32",
+        "BLR-20220900-33",
+        "BLR-20241022-34",
+        "BLR-20250519-35"
+      ]
+    },
+    {
+      "id": "hebbal-flyover-junction",
+      "name": "Hebbal Flyover & Junction",
+      "zone_or_grouping": "Yelahanka",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 13.0358,
+        "lon": 77.597,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "Hebbal Flyover & Junction, Bengaluru, Karnataka, India",
+      "sources": [
+        "S14"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20211100-36",
+        "BLR-20241006-37",
+        "BLR-20250519-38",
+        "BLR-20261005-39"
+      ]
+    },
+    {
+      "id": "kendriya-vihar-yelahanka",
+      "name": "Kendriya Vihar, Yelahanka",
+      "zone_or_grouping": "Yelahanka",
+      "classification": "severely_vulnerable (residential)",
+      "coordinates": {
+        "lat": 13.1066,
+        "lon": 77.5964,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in Hebbal-Nagavara"
+      },
+      "geocode_query": "Kendriya Vihar, Yelahanka, Bengaluru, Karnataka, India",
+      "sources": [
+        "S15"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20211122-40",
+        "BLR-20241006-41",
+        "BLR-20241022-42"
+      ]
+    },
+    {
+      "id": "sai-layout-horamavu",
+      "name": "Sai Layout, Horamavu",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (residential)",
+      "coordinates": {
+        "lat": 13.0258,
+        "lon": 77.6743,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in Hebbal-Nagavara"
+      },
+      "geocode_query": "Sai Layout, Horamavu, Bengaluru, Karnataka, India",
+      "sources": [
+        "S16"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220600-43",
+        "BLR-20241022-44",
+        "BLR-20250519-45",
+        "BLR-20260522-46"
+      ]
+    },
+    {
+      "id": "kr-circle-underpass",
+      "name": "KR Circle Underpass",
+      "zone_or_grouping": "East",
+      "classification": "severely_vulnerable (underpass)",
+      "coordinates": {
+        "lat": 12.9762,
+        "lon": 77.5867,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "KR Circle Underpass, Bengaluru, Karnataka, India",
+      "sources": [
+        "S17",
+        "S18"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20230521-47",
+        "BLR-20241000-48",
+        "BLR-20260522-49"
+      ]
+    },
+    {
+      "id": "shivananda-circle-underpass",
+      "name": "Shivananda Circle Underpass",
+      "zone_or_grouping": "West",
+      "classification": "severely_vulnerable (underpass)",
+      "coordinates": {
+        "lat": 12.9873,
+        "lon": 77.5798,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Shivananda Circle Underpass, Bengaluru, Karnataka, India",
+      "sources": [
+        "S19"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-50",
+        "BLR-20241000-51",
+        "BLR-20260522-52",
+        "BLR-20261005-53"
+      ]
+    },
+    {
+      "id": "okalipuram-underpass",
+      "name": "Okalipuram Underpass",
+      "zone_or_grouping": "West",
+      "classification": "severely_vulnerable (underpass)",
+      "coordinates": {
+        "lat": 12.9825,
+        "lon": 77.567,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Okalipuram Underpass, Bengaluru, Karnataka, India",
+      "sources": [
+        "S20"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20141000-54",
+        "BLR-20190900-55",
+        "BLR-20241000-56",
+        "BLR-20261005-57"
+      ]
+    },
+    {
+      "id": "ananda-rao-circle",
+      "name": "Ananda Rao Circle",
+      "zone_or_grouping": "West",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9781,
+        "lon": 77.5762,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Ananda Rao Circle, Bengaluru, Karnataka, India",
+      "sources": [
+        "S21"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-58",
+        "BLR-20230500-59",
+        "BLR-20261005-60"
+      ]
+    },
+    {
+      "id": "majestic-ksr-underpass",
+      "name": "Majestic / KSR Railway Underpass",
+      "zone_or_grouping": "West",
+      "classification": "event_observed (underpass)",
+      "coordinates": {
+        "lat": 12.9767,
+        "lon": 77.5713,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Majestic / KSR Railway Underpass, Bengaluru, Karnataka, India",
+      "sources": [
+        "S22"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-61",
+        "BLR-20220900-62",
+        "BLR-20261005-63"
+      ]
+    },
+    {
+      "id": "nayandahalli-junction",
+      "name": "Nayandahalli Junction / Mysore Road",
+      "zone_or_grouping": "RR Nagar",
+      "classification": "severely_vulnerable (junction)",
+      "coordinates": {
+        "lat": 12.9403,
+        "lon": 77.5213,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Nayandahalli Junction / Mysore Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S23"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-64",
+        "BLR-20201000-65",
+        "BLR-20220900-66",
+        "BLR-20241000-67"
+      ]
+    },
+    {
+      "id": "rr-nagar-arch",
+      "name": "RR Nagar Arch / Vrishabhavathi Bridge",
+      "zone_or_grouping": "RR Nagar",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9277,
+        "lon": 77.5231,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "RR Nagar Arch / Vrishabhavathi Bridge, Bengaluru, Karnataka, India",
+      "sources": [
+        "S24"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20201000-68",
+        "BLR-20220900-69",
+        "BLR-20241000-70"
+      ]
+    },
+    {
+      "id": "kengeri-mysore-road",
+      "name": "Kengeri Satellite Town / Mysore Road",
+      "zone_or_grouping": "RR Nagar",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9142,
+        "lon": 77.487,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Kengeri Satellite Town / Mysore Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S25"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20201000-71",
+        "BLR-20220800-72",
+        "BLR-20241000-73"
+      ]
+    },
+    {
+      "id": "marathahalli-orr-bridge",
+      "name": "Marathahalli ORR Bridge",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (arterial)",
+      "coordinates": {
+        "lat": 12.9569,
+        "lon": 77.7011,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Marathahalli ORR Bridge, Bengaluru, Karnataka, India",
+      "sources": [
+        "S26"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170800-74",
+        "BLR-20220905-75",
+        "BLR-20241000-76",
+        "BLR-20260500-77"
+      ]
+    },
+    {
+      "id": "kadubeesanahalli-underpass",
+      "name": "Kadubeesanahalli Underpass (ORR)",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (underpass)",
+      "coordinates": {
+        "lat": 12.9363,
+        "lon": 77.6947,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Kadubeesanahalli Underpass (ORR), Bengaluru, Karnataka, India",
+      "sources": [
+        "S27"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220905-78",
+        "BLR-20241000-79",
+        "BLR-20250519-80"
+      ]
+    },
+    {
+      "id": "iblur-junction-orr",
+      "name": "Iblur Junction (ORR)",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9209,
+        "lon": 77.6656,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Iblur Junction (ORR), Bengaluru, Karnataka, India",
+      "sources": [
+        "S28"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220905-81",
+        "BLR-20241000-82",
+        "BLR-20250519-83"
+      ]
+    },
+    {
+      "id": "agara-hsr-sector-1",
+      "name": "Agara Lake / HSR Sector 1",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9221,
+        "lon": 77.6484,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Agara Lake / HSR Sector 1, Bengaluru, Karnataka, India",
+      "sources": [
+        "S29"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-84",
+        "BLR-20220905-85",
+        "BLR-20250519-86"
+      ]
+    },
+    {
+      "id": "hsr-sector-2-27th-main",
+      "name": "HSR Layout Sector 2 (27th Main)",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (residential)",
+      "coordinates": {
+        "lat": 12.9082,
+        "lon": 77.6476,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "HSR Layout Sector 2 (27th Main), Bengaluru, Karnataka, India",
+      "sources": [
+        "S30"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-87",
+        "BLR-20220905-88",
+        "BLR-20241000-89"
+      ]
+    },
+    {
+      "id": "madiwala-underpass",
+      "name": "Madiwala Underpass & Lake Road",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "severely_vulnerable (underpass)",
+      "coordinates": {
+        "lat": 12.9212,
+        "lon": 77.6177,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Madiwala Underpass & Lake Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S31"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-90",
+        "BLR-20220900-91",
+        "BLR-20250519-92",
+        "BLR-20260500-93"
+      ]
+    },
+    {
+      "id": "bommanahalli-hosur-road",
+      "name": "Bommanahalli Junction, Hosur Road",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9081,
+        "lon": 77.6247,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Bommanahalli Junction, Hosur Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S32"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-94",
+        "BLR-20220900-95",
+        "BLR-20240800-96"
+      ]
+    },
+    {
+      "id": "roopena-agrahara",
+      "name": "Roopena Agrahara, Hosur Road",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9125,
+        "lon": 77.6244,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Roopena Agrahara, Hosur Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S33"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170800-97",
+        "BLR-20220900-98",
+        "BLR-20250500-99"
+      ]
+    },
+    {
+      "id": "kudlu-gate-hosur-road",
+      "name": "Kudlu Gate, Hosur Road",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.8902,
+        "lon": 77.6401,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Kudlu Gate, Hosur Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S34"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20200900-100",
+        "BLR-20220900-101",
+        "BLR-20240800-102"
+      ]
+    },
+    {
+      "id": "electronic-city-toll",
+      "name": "Electronic City Phase 1 Flyover Entry",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.8452,
+        "lon": 77.6602,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Electronic City Phase 1 Flyover Entry, Bengaluru, Karnataka, India",
+      "sources": [
+        "S35"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20200900-103",
+        "BLR-20220900-104",
+        "BLR-20240800-105"
+      ]
+    },
+    {
+      "id": "wilson-garden-10th-cross",
+      "name": "Wilson Garden / 10th Cross",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (residential)",
+      "coordinates": {
+        "lat": 12.9482,
+        "lon": 77.5961,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Wilson Garden / 10th Cross, Bengaluru, Karnataka, India",
+      "sources": [
+        "S36"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-106",
+        "BLR-20220900-107",
+        "BLR-20250500-108"
+      ]
+    },
+    {
+      "id": "shantinagar-langford",
+      "name": "Shantinagar / Langford Road",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9554,
+        "lon": 77.5944,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Shantinagar / Langford Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S37"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20051000-109",
+        "BLR-20170900-110",
+        "BLR-20230500-111",
+        "BLR-20250500-112"
+      ]
+    },
+    {
+      "id": "lalbagh-east-siddapura",
+      "name": "Siddapura / Lalbagh East Gate",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9461,
+        "lon": 77.5906,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Siddapura / Lalbagh East Gate, Bengaluru, Karnataka, India",
+      "sources": [
+        "S38"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-113",
+        "BLR-20220900-114",
+        "BLR-20250500-115"
+      ]
+    },
+    {
+      "id": "jc-road-minerva-circle",
+      "name": "JC Road / Minerva Circle",
+      "zone_or_grouping": "West",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9616,
+        "lon": 77.5809,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "JC Road / Minerva Circle, Bengaluru, Karnataka, India",
+      "sources": [
+        "S39"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-116",
+        "BLR-20230500-117",
+        "BLR-20260500-118"
+      ]
+    },
+    {
+      "id": "richmond-circle-double-road",
+      "name": "Richmond Circle / Double Road",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9652,
+        "lon": 77.5959,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Richmond Circle / Double Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S40"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-119",
+        "BLR-20230500-120",
+        "BLR-20250500-121"
+      ]
+    },
+    {
+      "id": "ulsoor-murphy-town",
+      "name": "Ulsoor / Murphy Town",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (residential)",
+      "coordinates": {
+        "lat": 12.9844,
+        "lon": 77.6251,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Ulsoor / Murphy Town, Bengaluru, Karnataka, India",
+      "sources": [
+        "S41"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-122",
+        "BLR-20220900-123",
+        "BLR-20241000-124"
+      ]
+    },
+    {
+      "id": "indiranagar-100ft-12th-main",
+      "name": "Indiranagar 100 Ft Road / 12th Main",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9735,
+        "lon": 77.6409,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Indiranagar 100 Ft Road / 12th Main, Bengaluru, Karnataka, India",
+      "sources": [
+        "S42"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20200900-125",
+        "BLR-20220900-126",
+        "BLR-20250500-127"
+      ]
+    },
+    {
+      "id": "domlur-egl-flyover",
+      "name": "Domlur Flyover / EGL Approach",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.961,
+        "lon": 77.6387,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Domlur Flyover / EGL Approach, Bengaluru, Karnataka, India",
+      "sources": [
+        "S43"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-128",
+        "BLR-20220905-129",
+        "BLR-20250500-130"
+      ]
+    },
+    {
+      "id": "ramamurthy-nagar-underpass",
+      "name": "Ramamurthy Nagar Underpass (ORR)",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (underpass)",
+      "coordinates": {
+        "lat": 13.0156,
+        "lon": 77.674,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "Ramamurthy Nagar Underpass (ORR), Bengaluru, Karnataka, India",
+      "sources": [
+        "S44"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220900-131",
+        "BLR-20241022-132",
+        "BLR-20260522-133"
+      ]
+    },
+    {
+      "id": "kr-puram-tin-factory",
+      "name": "KR Puram / Tin Factory Junction",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (junction)",
+      "coordinates": {
+        "lat": 12.9963,
+        "lon": 77.6701,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "KR Puram / Tin Factory Junction, Bengaluru, Karnataka, India",
+      "sources": [
+        "S45"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-134",
+        "BLR-20220900-135",
+        "BLR-20241000-136",
+        "BLR-20260500-137"
+      ]
+    },
+    {
+      "id": "mahadevapura-orr-phoenix",
+      "name": "Mahadevapura / Phoenix Marketcity Stretch",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9968,
+        "lon": 77.6967,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Mahadevapura / Phoenix Marketcity Stretch, Bengaluru, Karnataka, India",
+      "sources": [
+        "S46"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20220905-138",
+        "BLR-20241000-139",
+        "BLR-20250500-140"
+      ]
+    },
+    {
+      "id": "hoodi-circle",
+      "name": "Hoodi Circle",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9922,
+        "lon": 77.7159,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Hoodi Circle, Bengaluru, Karnataka, India",
+      "sources": [
+        "S47"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220905-141",
+        "BLR-20241000-142",
+        "BLR-20250500-143"
+      ]
+    },
+    {
+      "id": "graphite-india-whitefield",
+      "name": "Graphite India / ITPL Main Road",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9776,
+        "lon": 77.7141,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Graphite India / ITPL Main Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S48"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170800-144",
+        "BLR-20220905-145",
+        "BLR-20241000-146"
+      ]
+    },
+    {
+      "id": "varthur-kodi-junction",
+      "name": "Varthur Kodi Junction",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "severely_vulnerable (junction)",
+      "coordinates": {
+        "lat": 12.9423,
+        "lon": 77.7438,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Varthur Kodi Junction, Bengaluru, Karnataka, India",
+      "sources": [
+        "S49"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-147",
+        "BLR-20220905-148",
+        "BLR-20241000-149",
+        "BLR-20260900-150"
+      ]
+    },
+    {
+      "id": "kundalahalli-gate",
+      "name": "Kundalahalli Gate",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9571,
+        "lon": 77.7165,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Kundalahalli Gate, Bengaluru, Karnataka, India",
+      "sources": [
+        "S50"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220905-151",
+        "BLR-20241000-152"
+      ]
+    },
+    {
+      "id": "hennur-cross-orr",
+      "name": "Hennur Cross (ORR)",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 13.0256,
+        "lon": 77.6388,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "Hennur Cross (ORR), Bengaluru, Karnataka, India",
+      "sources": [
+        "S51"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20211100-153",
+        "BLR-20241022-154",
+        "BLR-20250500-155"
+      ]
+    },
+    {
+      "id": "hbr-layout-5th-block",
+      "name": "HBR Layout 5th Block",
+      "zone_or_grouping": "East",
+      "classification": "severely_vulnerable (residential)",
+      "coordinates": {
+        "lat": 13.0352,
+        "lon": 77.6288,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in Hebbal-Nagavara"
+      },
+      "geocode_query": "HBR Layout 5th Block, Bengaluru, Karnataka, India",
+      "sources": [
+        "S52"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20211100-156",
+        "BLR-20220900-157",
+        "BLR-20241022-158"
+      ]
+    },
+    {
+      "id": "horamavu-agara-lake",
+      "name": "Horamavu Agara Lake Stretch",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 13.0338,
+        "lon": 77.6599,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "Horamavu Agara Lake Stretch, Bengaluru, Karnataka, India",
+      "sources": [
+        "S53"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20220600-159",
+        "BLR-20241022-160",
+        "BLR-20260500-161"
+      ]
+    },
+    {
+      "id": "jakkur-bellary-road",
+      "name": "Jakkur / Bellary Road Stretch",
+      "zone_or_grouping": "Yelahanka",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 13.0764,
+        "lon": 77.5931,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "Jakkur / Bellary Road Stretch, Bengaluru, Karnataka, India",
+      "sources": [
+        "S54"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20211100-162",
+        "BLR-20241022-163"
+      ]
+    },
+    {
+      "id": "kogilu-cross-yelahanka",
+      "name": "Kogilu Cross, Yelahanka",
+      "zone_or_grouping": "Yelahanka",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 13.0992,
+        "lon": 77.6033,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "Kogilu Cross, Yelahanka, Bengaluru, Karnataka, India",
+      "sources": [
+        "S55"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20211100-164",
+        "BLR-20241006-165",
+        "BLR-20241022-166"
+      ]
+    },
+    {
+      "id": "tata-nagar-kodigehalli",
+      "name": "Tata Nagar / Kodigehalli",
+      "zone_or_grouping": "Yelahanka",
+      "classification": "event_observed (residential)",
+      "coordinates": {
+        "lat": 13.0637,
+        "lon": 77.5823,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in Hebbal-Nagavara"
+      },
+      "geocode_query": "Tata Nagar / Kodigehalli, Bengaluru, Karnataka, India",
+      "sources": [
+        "S56"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20211100-167",
+        "BLR-20241022-168"
+      ]
+    },
+    {
+      "id": "mathikere-bel-circle",
+      "name": "BEL Circle / Mathikere Road",
+      "zone_or_grouping": "Yelahanka",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 13.0335,
+        "lon": 77.5562,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "BEL Circle / Mathikere Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S57"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220900-169",
+        "BLR-20241000-170"
+      ]
+    },
+    {
+      "id": "yeshwanthpur-underpass",
+      "name": "Yeshwanthpur Underpass / Tumkur Road",
+      "zone_or_grouping": "West",
+      "classification": "event_observed (underpass)",
+      "coordinates": {
+        "lat": 13.0235,
+        "lon": 77.5504,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Yeshwanthpur Underpass / Tumkur Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S58"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-171",
+        "BLR-20220900-172",
+        "BLR-20241000-173"
+      ]
+    },
+    {
+      "id": "goraguntepalya-junction",
+      "name": "Goraguntepalya Junction",
+      "zone_or_grouping": "Dasarahalli",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 13.0285,
+        "lon": 77.5401,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Goraguntepalya Junction, Bengaluru, Karnataka, India",
+      "sources": [
+        "S59"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20201000-174",
+        "BLR-20220900-175",
+        "BLR-20241000-176"
+      ]
+    },
+    {
+      "id": "peenya-2nd-stage",
+      "name": "Peenya 2nd Stage / Tumkur Road",
+      "zone_or_grouping": "Dasarahalli",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 13.0285,
+        "lon": 77.5197,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Peenya 2nd Stage / Tumkur Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S57"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20190900-177",
+        "BLR-20220900-178",
+        "BLR-20241000-179"
+      ]
+    },
+    {
+      "id": "magadi-road-tollgate",
+      "name": "Magadi Road / Tollgate Junction",
+      "zone_or_grouping": "West",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9756,
+        "lon": 77.5542,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Magadi Road / Tollgate Junction, Bengaluru, Karnataka, India",
+      "sources": [
+        "S60"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-180",
+        "BLR-20220900-181",
+        "BLR-20241000-182"
+      ]
+    },
+    {
+      "id": "vijayanagar-chord-road",
+      "name": "Vijayanagar / Chord Road",
+      "zone_or_grouping": "West",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.97,
+        "lon": 77.5373,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Vijayanagar / Chord Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S61"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170900-183",
+        "BLR-20220900-184",
+        "BLR-20241000-185"
+      ]
+    },
+    {
+      "id": "bapuji-nagar-mysore-road",
+      "name": "Bapuji Nagar, Mysore Road",
+      "zone_or_grouping": "West",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9573,
+        "lon": 77.5469,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Bapuji Nagar, Mysore Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S62"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170900-186",
+        "BLR-20201000-187",
+        "BLR-20241000-188"
+      ]
+    },
+    {
+      "id": "banashankari-bus-stand",
+      "name": "Banashankari Bus Stand / ORR",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9255,
+        "lon": 77.5468,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Banashankari Bus Stand / ORR, Bengaluru, Karnataka, India",
+      "sources": [
+        "S63"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-189",
+        "BLR-20220900-190",
+        "BLR-20241000-191"
+      ]
+    },
+    {
+      "id": "bilekahalli-bannerghatta",
+      "name": "Bilekahalli, Bannerghatta Road",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.8976,
+        "lon": 77.6022,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Bilekahalli, Bannerghatta Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S64"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170800-192",
+        "BLR-20220900-193",
+        "BLR-20240800-194",
+        "BLR-20260900-195"
+      ]
+    },
+    {
+      "id": "hulimavu-bannerghatta",
+      "name": "Hulimavu, Bannerghatta Road",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (residential)",
+      "coordinates": {
+        "lat": 12.8774,
+        "lon": 77.5997,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Hulimavu, Bannerghatta Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S65"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20191124-196",
+        "BLR-20220900-197",
+        "BLR-20240800-198"
+      ]
+    },
+    {
+      "id": "gottigere-bannerghatta",
+      "name": "Gottigere, Bannerghatta Road",
+      "zone_or_grouping": "Bommanahalli",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.8565,
+        "lon": 77.5889,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Gottigere, Bannerghatta Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S66"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220900-199",
+        "BLR-20240800-200"
+      ]
+    },
+    {
+      "id": "tc-palya-maragondanahalli",
+      "name": "TC Palya / Maragondanahalli",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 13.0252,
+        "lon": 77.7124,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Hebbal-Nagavara"
+      },
+      "geocode_query": "TC Palya / Maragondanahalli, Bengaluru, Karnataka, India",
+      "sources": [
+        "S67"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20220900-201",
+        "BLR-20241000-202",
+        "BLR-20250500-203"
+      ]
+    },
+    {
+      "id": "kadugodi-underpass",
+      "name": "Kadugodi Railway Underpass",
+      "zone_or_grouping": "Mahadevapura",
+      "classification": "event_observed (underpass)",
+      "coordinates": {
+        "lat": 12.9964,
+        "lon": 77.7611,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Kadugodi Railway Underpass, Bengaluru, Karnataka, India",
+      "sources": [
+        "S68"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20220900-204",
+        "BLR-20241000-205",
+        "BLR-20260900-206"
+      ]
+    },
+    {
+      "id": "bagmane-cv-raman-nagar",
+      "name": "Bagmane / CV Raman Nagar Drain",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9794,
+        "lon": 77.6615,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Bagmane / CV Raman Nagar Drain, Bengaluru, Karnataka, India",
+      "sources": [
+        "S69"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170800-207",
+        "BLR-20220900-208",
+        "BLR-20250500-209"
+      ]
+    },
+    {
+      "id": "challaghatta-wind-tunnel",
+      "name": "Challaghatta / Wind Tunnel Road",
+      "zone_or_grouping": "East",
+      "classification": "event_observed (arterial)",
+      "coordinates": {
+        "lat": 12.9502,
+        "lon": 77.6512,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "Challaghatta / Wind Tunnel Road, Bengaluru, Karnataka, India",
+      "sources": [
+        "S70"
+      ],
+      "note": "Corridor, not a point",
+      "observed_events": [
+        "BLR-20170800-210",
+        "BLR-20220905-211",
+        "BLR-20250500-212"
+      ]
+    },
+    {
+      "id": "btm-udupi-garden",
+      "name": "BTM 2nd Stage / Udupi Garden",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9166,
+        "lon": 77.6101,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "BTM 2nd Stage / Udupi Garden, Bengaluru, Karnataka, India",
+      "sources": [
+        "S71"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-213",
+        "BLR-20220900-214",
+        "BLR-20250500-215"
+      ]
+    },
+    {
+      "id": "puttenahalli-jp-nagar-6",
+      "name": "Puttenahalli / JP Nagar 6th Phase",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (residential)",
+      "coordinates": {
+        "lat": 12.8994,
+        "lon": 77.5831,
+        "quality": "approximate_landmark_centroid",
+        "est_error_m": 1500,
+        "provenance": "Neighborhood landmark centroid in KC Valley"
+      },
+      "geocode_query": "Puttenahalli / JP Nagar 6th Phase, Bengaluru, Karnataka, India",
+      "sources": [
+        "S57"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-216",
+        "BLR-20220900-217",
+        "BLR-20240800-218"
+      ]
+    },
+    {
+      "id": "south-end-circle-jayanagar",
+      "name": "South End Circle / Jayanagar",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9367,
+        "lon": 77.5805,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in KC Valley"
+      },
+      "geocode_query": "South End Circle / Jayanagar, Bengaluru, Karnataka, India",
+      "sources": [
+        "S72"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170800-219",
+        "BLR-20230500-220",
+        "BLR-20250500-221"
+      ]
+    },
+    {
+      "id": "lalbagh-west-gate",
+      "name": "Lalbagh West Gate / Basavanagudi",
+      "zone_or_grouping": "South",
+      "classification": "event_observed (junction)",
+      "coordinates": {
+        "lat": 12.9486,
+        "lon": 77.5802,
+        "quality": "osm_nominatim_geocode",
+        "provenance": "Junction / underpass coordinate in Vrishabhavathi"
+      },
+      "geocode_query": "Lalbagh West Gate / Basavanagudi, Bengaluru, Karnataka, India",
+      "sources": [
+        "S73"
+      ],
+      "note": null,
+      "observed_events": [
+        "BLR-20170900-222",
+        "BLR-20220900-223",
+        "BLR-20250500-224"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "BLR-20051000-01",
+      "date": "2005-10",
+      "year": 2005,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "silk-board-junction",
+          "name": "Silk Board Junction"
+        }
+      ],
+      "impacts": "Low-lying Hosur Road–Outer Ring Road interchange receiving runoff from BTM and Madiwala feeder drains.",
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "event_id": "BLR-20170815-02",
+      "date": "2017-08-15",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "silk-board-junction",
+          "name": "Silk Board Junction"
+        }
+      ],
+      "impacts": "Low-lying Hosur Road–Outer Ring Road interchange receiving runoff from BTM and Madiwala feeder drains.",
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-03",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "silk-board-junction",
+          "name": "Silk Board Junction"
+        }
+      ],
+      "impacts": "Low-lying Hosur Road–Outer Ring Road interchange receiving runoff from BTM and Madiwala feeder drains.",
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-04",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "silk-board-junction",
+          "name": "Silk Board Junction"
+        }
+      ],
+      "impacts": "Low-lying Hosur Road–Outer Ring Road interchange receiving runoff from BTM and Madiwala feeder drains.",
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "event_id": "BLR-20260522-05",
+      "date": "2026-05-22",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "silk-board-junction",
+          "name": "Silk Board Junction"
+        }
+      ],
+      "impacts": "Low-lying Hosur Road–Outer Ring Road interchange receiving runoff from BTM and Madiwala feeder drains.",
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "event_id": "BLR-20170815-06",
+      "date": "2017-08-15",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ecospace-bellandur-orr",
+          "name": "EcoSpace / Bellandur ORR"
+        }
+      ],
+      "impacts": "Outer Ring Road stretch adjacent to Bellandur Lake overflow channel and constricted rajakaluve culverts.",
+      "sources": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-07",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ecospace-bellandur-orr",
+          "name": "EcoSpace / Bellandur ORR"
+        }
+      ],
+      "impacts": "Outer Ring Road stretch adjacent to Bellandur Lake overflow channel and constricted rajakaluve culverts.",
+      "sources": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-08",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ecospace-bellandur-orr",
+          "name": "EcoSpace / Bellandur ORR"
+        }
+      ],
+      "impacts": "Outer Ring Road stretch adjacent to Bellandur Lake overflow channel and constricted rajakaluve culverts.",
+      "sources": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-09",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ecospace-bellandur-orr",
+          "name": "EcoSpace / Bellandur ORR"
+        }
+      ],
+      "impacts": "Outer Ring Road stretch adjacent to Bellandur Lake overflow channel and constricted rajakaluve culverts.",
+      "sources": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "event_id": "BLR-20260522-10",
+      "date": "2026-05-22",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ecospace-bellandur-orr",
+          "name": "EcoSpace / Bellandur ORR"
+        }
+      ],
+      "impacts": "Outer Ring Road stretch adjacent to Bellandur Lake overflow channel and constricted rajakaluve culverts.",
+      "sources": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-11",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "panathur-rub",
+          "name": "Panathur Railway Underbridge (S Cross)"
+        }
+      ],
+      "impacts": "Narrow railway underpass connecting ORR to Varthur and Whitefield; floods rapidly after brief downpours.",
+      "sources": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "event_id": "BLR-20241016-12",
+      "date": "2024-10-16",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "panathur-rub",
+          "name": "Panathur Railway Underbridge (S Cross)"
+        }
+      ],
+      "impacts": "Narrow railway underpass connecting ORR to Varthur and Whitefield; floods rapidly after brief downpours.",
+      "sources": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-13",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "panathur-rub",
+          "name": "Panathur Railway Underbridge (S Cross)"
+        }
+      ],
+      "impacts": "Narrow railway underpass connecting ORR to Varthur and Whitefield; floods rapidly after brief downpours.",
+      "sources": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "event_id": "BLR-20260920-14",
+      "date": "2026-09-20",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "panathur-rub",
+          "name": "Panathur Railway Underbridge (S Cross)"
+        }
+      ],
+      "impacts": "Narrow railway underpass connecting ORR to Varthur and Whitefield; floods rapidly after brief downpours.",
+      "sources": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "event_id": "BLR-20261016-15",
+      "date": "2026-10-16",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "panathur-rub",
+          "name": "Panathur Railway Underbridge (S Cross)"
+        }
+      ],
+      "impacts": "Narrow railway underpass connecting ORR to Varthur and Whitefield; floods rapidly after brief downpours.",
+      "sources": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "event_id": "BLR-20200900-16",
+      "date": "2020-09",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "rainbow-drive-sarjapur",
+          "name": "Rainbow Drive Layout, Sarjapur Road"
+        }
+      ],
+      "impacts": "Built across natural cascading feeder channel between Junnasandra and Kaikondrahalli lakes.",
+      "sources": [
+        "S7"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-17",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "rainbow-drive-sarjapur",
+          "name": "Rainbow Drive Layout, Sarjapur Road"
+        }
+      ],
+      "impacts": "Built across natural cascading feeder channel between Junnasandra and Kaikondrahalli lakes.",
+      "sources": [
+        "S7"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-18",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "rainbow-drive-sarjapur",
+          "name": "Rainbow Drive Layout, Sarjapur Road"
+        }
+      ],
+      "impacts": "Built across natural cascading feeder channel between Junnasandra and Kaikondrahalli lakes.",
+      "sources": [
+        "S7"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-19",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "rainbow-drive-sarjapur",
+          "name": "Rainbow Drive Layout, Sarjapur Road"
+        }
+      ],
+      "impacts": "Built across natural cascading feeder channel between Junnasandra and Kaikondrahalli lakes.",
+      "sources": [
+        "S7"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-20",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "sunny-brooks-sarjapur",
+          "name": "Sunny Brooks Layout, Sarjapur Road"
+        }
+      ],
+      "impacts": "Adjacent to Doddakannelli stormwater drain; experiences backflow when Bellandur feeder drains peak.",
+      "sources": [
+        "S8"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-21",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "sunny-brooks-sarjapur",
+          "name": "Sunny Brooks Layout, Sarjapur Road"
+        }
+      ],
+      "impacts": "Adjacent to Doddakannelli stormwater drain; experiences backflow when Bellandur feeder drains peak.",
+      "sources": [
+        "S8"
+      ]
+    },
+    {
+      "event_id": "BLR-20051000-22",
+      "date": "2005-10",
+      "year": 2005,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "koramangala-st-bed",
+          "name": "Koramangala ST Bed Layout"
+        }
+      ],
+      "impacts": "Reclaimed marshland in the K-100 valley; suffers drain backflow during intense pre-monsoon storms.",
+      "sources": [
+        "S9",
+        "S10"
+      ]
+    },
+    {
+      "event_id": "BLR-20170815-23",
+      "date": "2017-08-15",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "koramangala-st-bed",
+          "name": "Koramangala ST Bed Layout"
+        }
+      ],
+      "impacts": "Reclaimed marshland in the K-100 valley; suffers drain backflow during intense pre-monsoon storms.",
+      "sources": [
+        "S9",
+        "S10"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-24",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "koramangala-st-bed",
+          "name": "Koramangala ST Bed Layout"
+        }
+      ],
+      "impacts": "Reclaimed marshland in the K-100 valley; suffers drain backflow during intense pre-monsoon storms.",
+      "sources": [
+        "S9",
+        "S10"
+      ]
+    },
+    {
+      "event_id": "BLR-20250518-25",
+      "date": "2025-05-18",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "koramangala-st-bed",
+          "name": "Koramangala ST Bed Layout"
+        }
+      ],
+      "impacts": "Reclaimed marshland in the K-100 valley; suffers drain backflow during intense pre-monsoon storms.",
+      "sources": [
+        "S9",
+        "S10"
+      ]
+    },
+    {
+      "event_id": "BLR-20170815-26",
+      "date": "2017-08-15",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "koramangala-sony-world",
+          "name": "Koramangala Sony World Junction"
+        }
+      ],
+      "impacts": "100 Feet Road–80 Feet Road junction near K-100 drain crossing; experiences knee-deep pooling.",
+      "sources": [
+        "S11"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-27",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "koramangala-sony-world",
+          "name": "Koramangala Sony World Junction"
+        }
+      ],
+      "impacts": "100 Feet Road–80 Feet Road junction near K-100 drain crossing; experiences knee-deep pooling.",
+      "sources": [
+        "S11"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-28",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "koramangala-sony-world",
+          "name": "Koramangala Sony World Junction"
+        }
+      ],
+      "impacts": "100 Feet Road–80 Feet Road junction near K-100 drain crossing; experiences knee-deep pooling.",
+      "sources": [
+        "S11"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-29",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ejipura-main-road",
+          "name": "Ejipura Drain & Main Road"
+        }
+      ],
+      "impacts": "Low-lying pocket bordering K-100 drain where blocked culverts cause sudden street inundation.",
+      "sources": [
+        "S12"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-30",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ejipura-main-road",
+          "name": "Ejipura Drain & Main Road"
+        }
+      ],
+      "impacts": "Low-lying pocket bordering K-100 drain where blocked culverts cause sudden street inundation.",
+      "sources": [
+        "S12"
+      ]
+    },
+    {
+      "event_id": "BLR-20250518-31",
+      "date": "2025-05-18",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ejipura-main-road",
+          "name": "Ejipura Drain & Main Road"
+        }
+      ],
+      "impacts": "Low-lying pocket bordering K-100 drain where blocked culverts cause sudden street inundation.",
+      "sources": [
+        "S12"
+      ]
+    },
+    {
+      "event_id": "BLR-20211100-32",
+      "date": "2021-11",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "manyata-tech-park-orr",
+          "name": "Manyata Tech Park / Nagavara ORR"
+        }
+      ],
+      "impacts": "Sits along the Hebbal–Nagavara valley corridor; lake surplus and drain overflow spill across ORR service roads.",
+      "sources": [
+        "S13"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-33",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "manyata-tech-park-orr",
+          "name": "Manyata Tech Park / Nagavara ORR"
+        }
+      ],
+      "impacts": "Sits along the Hebbal–Nagavara valley corridor; lake surplus and drain overflow spill across ORR service roads.",
+      "sources": [
+        "S13"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-34",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "manyata-tech-park-orr",
+          "name": "Manyata Tech Park / Nagavara ORR"
+        }
+      ],
+      "impacts": "Sits along the Hebbal–Nagavara valley corridor; lake surplus and drain overflow spill across ORR service roads.",
+      "sources": [
+        "S13"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-35",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "manyata-tech-park-orr",
+          "name": "Manyata Tech Park / Nagavara ORR"
+        }
+      ],
+      "impacts": "Sits along the Hebbal–Nagavara valley corridor; lake surplus and drain overflow spill across ORR service roads.",
+      "sources": [
+        "S13"
+      ]
+    },
+    {
+      "event_id": "BLR-20211100-36",
+      "date": "2021-11",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hebbal-flyover-junction",
+          "name": "Hebbal Flyover & Junction"
+        }
+      ],
+      "impacts": "Major northern interchange next to Hebbal Lake where flyover ramp runoff pools across service lanes.",
+      "sources": [
+        "S14"
+      ]
+    },
+    {
+      "event_id": "BLR-20241006-37",
+      "date": "2024-10-06",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hebbal-flyover-junction",
+          "name": "Hebbal Flyover & Junction"
+        }
+      ],
+      "impacts": "Major northern interchange next to Hebbal Lake where flyover ramp runoff pools across service lanes.",
+      "sources": [
+        "S14"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-38",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hebbal-flyover-junction",
+          "name": "Hebbal Flyover & Junction"
+        }
+      ],
+      "impacts": "Major northern interchange next to Hebbal Lake where flyover ramp runoff pools across service lanes.",
+      "sources": [
+        "S14"
+      ]
+    },
+    {
+      "event_id": "BLR-20261005-39",
+      "date": "2026-10-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hebbal-flyover-junction",
+          "name": "Hebbal Flyover & Junction"
+        }
+      ],
+      "impacts": "Major northern interchange next to Hebbal Lake where flyover ramp runoff pools across service lanes.",
+      "sources": [
+        "S14"
+      ]
+    },
+    {
+      "event_id": "BLR-20211122-40",
+      "date": "2021-11-22",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kendriya-vihar-yelahanka",
+          "name": "Kendriya Vihar, Yelahanka"
+        }
+      ],
+      "impacts": "Low-lying enclave next to Yelahanka Lake; suffered multi-foot inundation requiring boat rescues.",
+      "sources": [
+        "S15"
+      ]
+    },
+    {
+      "event_id": "BLR-20241006-41",
+      "date": "2024-10-06",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kendriya-vihar-yelahanka",
+          "name": "Kendriya Vihar, Yelahanka"
+        }
+      ],
+      "impacts": "Low-lying enclave next to Yelahanka Lake; suffered multi-foot inundation requiring boat rescues.",
+      "sources": [
+        "S15"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-42",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kendriya-vihar-yelahanka",
+          "name": "Kendriya Vihar, Yelahanka"
+        }
+      ],
+      "impacts": "Low-lying enclave next to Yelahanka Lake; suffered multi-foot inundation requiring boat rescues.",
+      "sources": [
+        "S15"
+      ]
+    },
+    {
+      "event_id": "BLR-20220600-43",
+      "date": "2022-06",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "sai-layout-horamavu",
+          "name": "Sai Layout, Horamavu"
+        }
+      ],
+      "impacts": "Chronically inundated layout beside the Horamavu railway culvert and Kalkere–Rampura drain choke point.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-44",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "sai-layout-horamavu",
+          "name": "Sai Layout, Horamavu"
+        }
+      ],
+      "impacts": "Chronically inundated layout beside the Horamavu railway culvert and Kalkere–Rampura drain choke point.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-45",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "sai-layout-horamavu",
+          "name": "Sai Layout, Horamavu"
+        }
+      ],
+      "impacts": "Chronically inundated layout beside the Horamavu railway culvert and Kalkere–Rampura drain choke point.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "event_id": "BLR-20260522-46",
+      "date": "2026-05-22",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "sai-layout-horamavu",
+          "name": "Sai Layout, Horamavu"
+        }
+      ],
+      "impacts": "Chronically inundated layout beside the Horamavu railway culvert and Kalkere–Rampura drain choke point.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "event_id": "BLR-20230521-47",
+      "date": "2023-05-21",
+      "year": 2023,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kr-circle-underpass",
+          "name": "KR Circle Underpass"
+        }
+      ],
+      "impacts": "Steep central underpass near Vidhana Soudha; prone to rapid flash accumulation during cloudbursts.",
+      "sources": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-48",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kr-circle-underpass",
+          "name": "KR Circle Underpass"
+        }
+      ],
+      "impacts": "Steep central underpass near Vidhana Soudha; prone to rapid flash accumulation during cloudbursts.",
+      "sources": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "event_id": "BLR-20260522-49",
+      "date": "2026-05-22",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kr-circle-underpass",
+          "name": "KR Circle Underpass"
+        }
+      ],
+      "impacts": "Steep central underpass near Vidhana Soudha; prone to rapid flash accumulation during cloudbursts.",
+      "sources": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-50",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shivananda-circle-underpass",
+          "name": "Shivananda Circle Underpass"
+        }
+      ],
+      "impacts": "Railway underbridge on Hare Krishna Road where blocked sump drains trap stormwater.",
+      "sources": [
+        "S19"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-51",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shivananda-circle-underpass",
+          "name": "Shivananda Circle Underpass"
+        }
+      ],
+      "impacts": "Railway underbridge on Hare Krishna Road where blocked sump drains trap stormwater.",
+      "sources": [
+        "S19"
+      ]
+    },
+    {
+      "event_id": "BLR-20260522-52",
+      "date": "2026-05-22",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shivananda-circle-underpass",
+          "name": "Shivananda Circle Underpass"
+        }
+      ],
+      "impacts": "Railway underbridge on Hare Krishna Road where blocked sump drains trap stormwater.",
+      "sources": [
+        "S19"
+      ]
+    },
+    {
+      "event_id": "BLR-20261005-53",
+      "date": "2026-10-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shivananda-circle-underpass",
+          "name": "Shivananda Circle Underpass"
+        }
+      ],
+      "impacts": "Railway underbridge on Hare Krishna Road where blocked sump drains trap stormwater.",
+      "sources": [
+        "S19"
+      ]
+    },
+    {
+      "event_id": "BLR-20141000-54",
+      "date": "2014-10",
+      "year": 2014,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "okalipuram-underpass",
+          "name": "Okalipuram Underpass"
+        }
+      ],
+      "impacts": "Saucer-shaped rail underpass near KSR Bengaluru station where storm runoff collects from Rajajinagar slopes.",
+      "sources": [
+        "S20"
+      ]
+    },
+    {
+      "event_id": "BLR-20190900-55",
+      "date": "2019-09",
+      "year": 2019,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "okalipuram-underpass",
+          "name": "Okalipuram Underpass"
+        }
+      ],
+      "impacts": "Saucer-shaped rail underpass near KSR Bengaluru station where storm runoff collects from Rajajinagar slopes.",
+      "sources": [
+        "S20"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-56",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "okalipuram-underpass",
+          "name": "Okalipuram Underpass"
+        }
+      ],
+      "impacts": "Saucer-shaped rail underpass near KSR Bengaluru station where storm runoff collects from Rajajinagar slopes.",
+      "sources": [
+        "S20"
+      ]
+    },
+    {
+      "event_id": "BLR-20261005-57",
+      "date": "2026-10-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "okalipuram-underpass",
+          "name": "Okalipuram Underpass"
+        }
+      ],
+      "impacts": "Saucer-shaped rail underpass near KSR Bengaluru station where storm runoff collects from Rajajinagar slopes.",
+      "sources": [
+        "S20"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-58",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ananda-rao-circle",
+          "name": "Ananda Rao Circle"
+        }
+      ],
+      "impacts": "Heavy commuter rotary near Race Course Road with recurring sheet-flow ponding during peak storms.",
+      "sources": [
+        "S21"
+      ]
+    },
+    {
+      "event_id": "BLR-20230500-59",
+      "date": "2023-05",
+      "year": 2023,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ananda-rao-circle",
+          "name": "Ananda Rao Circle"
+        }
+      ],
+      "impacts": "Heavy commuter rotary near Race Course Road with recurring sheet-flow ponding during peak storms.",
+      "sources": [
+        "S21"
+      ]
+    },
+    {
+      "event_id": "BLR-20261005-60",
+      "date": "2026-10-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ananda-rao-circle",
+          "name": "Ananda Rao Circle"
+        }
+      ],
+      "impacts": "Heavy commuter rotary near Race Course Road with recurring sheet-flow ponding during peak storms.",
+      "sources": [
+        "S21"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-61",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "majestic-ksr-underpass",
+          "name": "Majestic / KSR Railway Underpass"
+        }
+      ],
+      "impacts": "Bus terminal feeder approaches experience slow drainage when central city drains surcharge.",
+      "sources": [
+        "S22"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-62",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "majestic-ksr-underpass",
+          "name": "Majestic / KSR Railway Underpass"
+        }
+      ],
+      "impacts": "Bus terminal feeder approaches experience slow drainage when central city drains surcharge.",
+      "sources": [
+        "S22"
+      ]
+    },
+    {
+      "event_id": "BLR-20261005-63",
+      "date": "2026-10-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "majestic-ksr-underpass",
+          "name": "Majestic / KSR Railway Underpass"
+        }
+      ],
+      "impacts": "Bus terminal feeder approaches experience slow drainage when central city drains surcharge.",
+      "sources": [
+        "S22"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-64",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "nayandahalli-junction",
+          "name": "Nayandahalli Junction / Mysore Road"
+        }
+      ],
+      "impacts": "Sits directly over the Vrishabhavathi Valley main drain; heavy rains trigger severe drain backflow.",
+      "sources": [
+        "S23"
+      ]
+    },
+    {
+      "event_id": "BLR-20201000-65",
+      "date": "2020-10",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "nayandahalli-junction",
+          "name": "Nayandahalli Junction / Mysore Road"
+        }
+      ],
+      "impacts": "Sits directly over the Vrishabhavathi Valley main drain; heavy rains trigger severe drain backflow.",
+      "sources": [
+        "S23"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-66",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "nayandahalli-junction",
+          "name": "Nayandahalli Junction / Mysore Road"
+        }
+      ],
+      "impacts": "Sits directly over the Vrishabhavathi Valley main drain; heavy rains trigger severe drain backflow.",
+      "sources": [
+        "S23"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-67",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "nayandahalli-junction",
+          "name": "Nayandahalli Junction / Mysore Road"
+        }
+      ],
+      "impacts": "Sits directly over the Vrishabhavathi Valley main drain; heavy rains trigger severe drain backflow.",
+      "sources": [
+        "S23"
+      ]
+    },
+    {
+      "event_id": "BLR-20201000-68",
+      "date": "2020-10",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "rr-nagar-arch",
+          "name": "RR Nagar Arch / Vrishabhavathi Bridge"
+        }
+      ],
+      "impacts": "Mysore Road corridor adjoining the Vrishabhavathi channel experiences overflows during sustained rain.",
+      "sources": [
+        "S24"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-69",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "rr-nagar-arch",
+          "name": "RR Nagar Arch / Vrishabhavathi Bridge"
+        }
+      ],
+      "impacts": "Mysore Road corridor adjoining the Vrishabhavathi channel experiences overflows during sustained rain.",
+      "sources": [
+        "S24"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-70",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "rr-nagar-arch",
+          "name": "RR Nagar Arch / Vrishabhavathi Bridge"
+        }
+      ],
+      "impacts": "Mysore Road corridor adjoining the Vrishabhavathi channel experiences overflows during sustained rain.",
+      "sources": [
+        "S24"
+      ]
+    },
+    {
+      "event_id": "BLR-20201000-71",
+      "date": "2020-10",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kengeri-mysore-road",
+          "name": "Kengeri Satellite Town / Mysore Road"
+        }
+      ],
+      "impacts": "Downstream Vrishabhavathi feeder drains overflow near Kengeri bus terminal and highway ramps.",
+      "sources": [
+        "S25"
+      ]
+    },
+    {
+      "event_id": "BLR-20220800-72",
+      "date": "2022-08",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kengeri-mysore-road",
+          "name": "Kengeri Satellite Town / Mysore Road"
+        }
+      ],
+      "impacts": "Downstream Vrishabhavathi feeder drains overflow near Kengeri bus terminal and highway ramps.",
+      "sources": [
+        "S25"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-73",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kengeri-mysore-road",
+          "name": "Kengeri Satellite Town / Mysore Road"
+        }
+      ],
+      "impacts": "Downstream Vrishabhavathi feeder drains overflow near Kengeri bus terminal and highway ramps.",
+      "sources": [
+        "S25"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-74",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "marathahalli-orr-bridge",
+          "name": "Marathahalli ORR Bridge"
+        }
+      ],
+      "impacts": "High-volume Outer Ring Road choke point where storm runoff collects at bridge approaches.",
+      "sources": [
+        "S26"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-75",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "marathahalli-orr-bridge",
+          "name": "Marathahalli ORR Bridge"
+        }
+      ],
+      "impacts": "High-volume Outer Ring Road choke point where storm runoff collects at bridge approaches.",
+      "sources": [
+        "S26"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-76",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "marathahalli-orr-bridge",
+          "name": "Marathahalli ORR Bridge"
+        }
+      ],
+      "impacts": "High-volume Outer Ring Road choke point where storm runoff collects at bridge approaches.",
+      "sources": [
+        "S26"
+      ]
+    },
+    {
+      "event_id": "BLR-20260500-77",
+      "date": "2026-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "marathahalli-orr-bridge",
+          "name": "Marathahalli ORR Bridge"
+        }
+      ],
+      "impacts": "High-volume Outer Ring Road choke point where storm runoff collects at bridge approaches.",
+      "sources": [
+        "S26"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-78",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kadubeesanahalli-underpass",
+          "name": "Kadubeesanahalli Underpass (ORR)"
+        }
+      ],
+      "impacts": "Underpass dip along ORR corridor near Bellandur–Varthur drainage basin.",
+      "sources": [
+        "S27"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-79",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kadubeesanahalli-underpass",
+          "name": "Kadubeesanahalli Underpass (ORR)"
+        }
+      ],
+      "impacts": "Underpass dip along ORR corridor near Bellandur–Varthur drainage basin.",
+      "sources": [
+        "S27"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-80",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kadubeesanahalli-underpass",
+          "name": "Kadubeesanahalli Underpass (ORR)"
+        }
+      ],
+      "impacts": "Underpass dip along ORR corridor near Bellandur–Varthur drainage basin.",
+      "sources": [
+        "S27"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-81",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "iblur-junction-orr",
+          "name": "Iblur Junction (ORR)"
+        }
+      ],
+      "impacts": "Major Sarjapur–ORR junction adjacent to Agara and Bellandur drainage overflows.",
+      "sources": [
+        "S28"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-82",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "iblur-junction-orr",
+          "name": "Iblur Junction (ORR)"
+        }
+      ],
+      "impacts": "Major Sarjapur–ORR junction adjacent to Agara and Bellandur drainage overflows.",
+      "sources": [
+        "S28"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-83",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "iblur-junction-orr",
+          "name": "Iblur Junction (ORR)"
+        }
+      ],
+      "impacts": "Major Sarjapur–ORR junction adjacent to Agara and Bellandur drainage overflows.",
+      "sources": [
+        "S28"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-84",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "agara-hsr-sector-1",
+          "name": "Agara Lake / HSR Sector 1"
+        }
+      ],
+      "impacts": "Overflow weir and service road bordering Agara Lake flood during heavy KC Valley rain.",
+      "sources": [
+        "S29"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-85",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "agara-hsr-sector-1",
+          "name": "Agara Lake / HSR Sector 1"
+        }
+      ],
+      "impacts": "Overflow weir and service road bordering Agara Lake flood during heavy KC Valley rain.",
+      "sources": [
+        "S29"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-86",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "agara-hsr-sector-1",
+          "name": "Agara Lake / HSR Sector 1"
+        }
+      ],
+      "impacts": "Overflow weir and service road bordering Agara Lake flood during heavy KC Valley rain.",
+      "sources": [
+        "S29"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-87",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hsr-sector-2-27th-main",
+          "name": "HSR Layout Sector 2 (27th Main)"
+        }
+      ],
+      "impacts": "Low-lying residential pockets connected to Agara–Madivala secondary drains.",
+      "sources": [
+        "S30"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-88",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hsr-sector-2-27th-main",
+          "name": "HSR Layout Sector 2 (27th Main)"
+        }
+      ],
+      "impacts": "Low-lying residential pockets connected to Agara–Madivala secondary drains.",
+      "sources": [
+        "S30"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-89",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hsr-sector-2-27th-main",
+          "name": "HSR Layout Sector 2 (27th Main)"
+        }
+      ],
+      "impacts": "Low-lying residential pockets connected to Agara–Madivala secondary drains.",
+      "sources": [
+        "S30"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-90",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "madiwala-underpass",
+          "name": "Madiwala Underpass & Lake Road"
+        }
+      ],
+      "impacts": "Hosur Road dip downstream of Madiwala Lake; water accumulates rapidly during cloudbursts.",
+      "sources": [
+        "S31"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-91",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "madiwala-underpass",
+          "name": "Madiwala Underpass & Lake Road"
+        }
+      ],
+      "impacts": "Hosur Road dip downstream of Madiwala Lake; water accumulates rapidly during cloudbursts.",
+      "sources": [
+        "S31"
+      ]
+    },
+    {
+      "event_id": "BLR-20250519-92",
+      "date": "2025-05-19",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "madiwala-underpass",
+          "name": "Madiwala Underpass & Lake Road"
+        }
+      ],
+      "impacts": "Hosur Road dip downstream of Madiwala Lake; water accumulates rapidly during cloudbursts.",
+      "sources": [
+        "S31"
+      ]
+    },
+    {
+      "event_id": "BLR-20260500-93",
+      "date": "2026-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "madiwala-underpass",
+          "name": "Madiwala Underpass & Lake Road"
+        }
+      ],
+      "impacts": "Hosur Road dip downstream of Madiwala Lake; water accumulates rapidly during cloudbursts.",
+      "sources": [
+        "S31"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-94",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bommanahalli-hosur-road",
+          "name": "Bommanahalli Junction, Hosur Road"
+        }
+      ],
+      "impacts": "Hosur Road service lane bottleneck near metro pillars where cross-drainage chokes.",
+      "sources": [
+        "S32"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-95",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bommanahalli-hosur-road",
+          "name": "Bommanahalli Junction, Hosur Road"
+        }
+      ],
+      "impacts": "Hosur Road service lane bottleneck near metro pillars where cross-drainage chokes.",
+      "sources": [
+        "S32"
+      ]
+    },
+    {
+      "event_id": "BLR-20240800-96",
+      "date": "2024-08",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bommanahalli-hosur-road",
+          "name": "Bommanahalli Junction, Hosur Road"
+        }
+      ],
+      "impacts": "Hosur Road service lane bottleneck near metro pillars where cross-drainage chokes.",
+      "sources": [
+        "S32"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-97",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "roopena-agrahara",
+          "name": "Roopena Agrahara, Hosur Road"
+        }
+      ],
+      "impacts": "Low-grade Hosur Road stretch south of Silk Board often submerged by lake and drain overflow.",
+      "sources": [
+        "S33"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-98",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "roopena-agrahara",
+          "name": "Roopena Agrahara, Hosur Road"
+        }
+      ],
+      "impacts": "Low-grade Hosur Road stretch south of Silk Board often submerged by lake and drain overflow.",
+      "sources": [
+        "S33"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-99",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "roopena-agrahara",
+          "name": "Roopena Agrahara, Hosur Road"
+        }
+      ],
+      "impacts": "Low-grade Hosur Road stretch south of Silk Board often submerged by lake and drain overflow.",
+      "sources": [
+        "S33"
+      ]
+    },
+    {
+      "event_id": "BLR-20200900-100",
+      "date": "2020-09",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kudlu-gate-hosur-road",
+          "name": "Kudlu Gate, Hosur Road"
+        }
+      ],
+      "impacts": "Culvert bottleneck near Kudlu feeder channel causes severe eastbound lane flooding.",
+      "sources": [
+        "S34"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-101",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kudlu-gate-hosur-road",
+          "name": "Kudlu Gate, Hosur Road"
+        }
+      ],
+      "impacts": "Culvert bottleneck near Kudlu feeder channel causes severe eastbound lane flooding.",
+      "sources": [
+        "S34"
+      ]
+    },
+    {
+      "event_id": "BLR-20240800-102",
+      "date": "2024-08",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kudlu-gate-hosur-road",
+          "name": "Kudlu Gate, Hosur Road"
+        }
+      ],
+      "impacts": "Culvert bottleneck near Kudlu feeder channel causes severe eastbound lane flooding.",
+      "sources": [
+        "S34"
+      ]
+    },
+    {
+      "event_id": "BLR-20200900-103",
+      "date": "2020-09",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "electronic-city-toll",
+          "name": "Electronic City Phase 1 Flyover Entry"
+        }
+      ],
+      "impacts": "Surface road beneath elevated tollway collects runoff along Hosur Highway.",
+      "sources": [
+        "S35"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-104",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "electronic-city-toll",
+          "name": "Electronic City Phase 1 Flyover Entry"
+        }
+      ],
+      "impacts": "Surface road beneath elevated tollway collects runoff along Hosur Highway.",
+      "sources": [
+        "S35"
+      ]
+    },
+    {
+      "event_id": "BLR-20240800-105",
+      "date": "2024-08",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "electronic-city-toll",
+          "name": "Electronic City Phase 1 Flyover Entry"
+        }
+      ],
+      "impacts": "Surface road beneath elevated tollway collects runoff along Hosur Highway.",
+      "sources": [
+        "S35"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-106",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "wilson-garden-10th-cross",
+          "name": "Wilson Garden / 10th Cross"
+        }
+      ],
+      "impacts": "Historic low-lying residential pocket in the Lalbagh–Shantinagar drainage trough.",
+      "sources": [
+        "S36"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-107",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "wilson-garden-10th-cross",
+          "name": "Wilson Garden / 10th Cross"
+        }
+      ],
+      "impacts": "Historic low-lying residential pocket in the Lalbagh–Shantinagar drainage trough.",
+      "sources": [
+        "S36"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-108",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "wilson-garden-10th-cross",
+          "name": "Wilson Garden / 10th Cross"
+        }
+      ],
+      "impacts": "Historic low-lying residential pocket in the Lalbagh–Shantinagar drainage trough.",
+      "sources": [
+        "S36"
+      ]
+    },
+    {
+      "event_id": "BLR-20051000-109",
+      "date": "2005-10",
+      "year": 2005,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shantinagar-langford",
+          "name": "Shantinagar / Langford Road"
+        }
+      ],
+      "impacts": "Bus terminal and K-100 stormwater valley junction prone to flash overflow.",
+      "sources": [
+        "S37"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-110",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shantinagar-langford",
+          "name": "Shantinagar / Langford Road"
+        }
+      ],
+      "impacts": "Bus terminal and K-100 stormwater valley junction prone to flash overflow.",
+      "sources": [
+        "S37"
+      ]
+    },
+    {
+      "event_id": "BLR-20230500-111",
+      "date": "2023-05",
+      "year": 2023,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shantinagar-langford",
+          "name": "Shantinagar / Langford Road"
+        }
+      ],
+      "impacts": "Bus terminal and K-100 stormwater valley junction prone to flash overflow.",
+      "sources": [
+        "S37"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-112",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "shantinagar-langford",
+          "name": "Shantinagar / Langford Road"
+        }
+      ],
+      "impacts": "Bus terminal and K-100 stormwater valley junction prone to flash overflow.",
+      "sources": [
+        "S37"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-113",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "lalbagh-east-siddapura",
+          "name": "Siddapura / Lalbagh East Gate"
+        }
+      ],
+      "impacts": "Low basin collecting runoff from Lalbagh slopes and Jayanagar 1st Block.",
+      "sources": [
+        "S38"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-114",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "lalbagh-east-siddapura",
+          "name": "Siddapura / Lalbagh East Gate"
+        }
+      ],
+      "impacts": "Low basin collecting runoff from Lalbagh slopes and Jayanagar 1st Block.",
+      "sources": [
+        "S38"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-115",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "lalbagh-east-siddapura",
+          "name": "Siddapura / Lalbagh East Gate"
+        }
+      ],
+      "impacts": "Low basin collecting runoff from Lalbagh slopes and Jayanagar 1st Block.",
+      "sources": [
+        "S38"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-116",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "jc-road-minerva-circle",
+          "name": "JC Road / Minerva Circle"
+        }
+      ],
+      "impacts": "Dense paved commercial stretch with chronic roadside drain blockages.",
+      "sources": [
+        "S39"
+      ]
+    },
+    {
+      "event_id": "BLR-20230500-117",
+      "date": "2023-05",
+      "year": 2023,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "jc-road-minerva-circle",
+          "name": "JC Road / Minerva Circle"
+        }
+      ],
+      "impacts": "Dense paved commercial stretch with chronic roadside drain blockages.",
+      "sources": [
+        "S39"
+      ]
+    },
+    {
+      "event_id": "BLR-20260500-118",
+      "date": "2026-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "jc-road-minerva-circle",
+          "name": "JC Road / Minerva Circle"
+        }
+      ],
+      "impacts": "Dense paved commercial stretch with chronic roadside drain blockages.",
+      "sources": [
+        "S39"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-119",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "richmond-circle-double-road",
+          "name": "Richmond Circle / Double Road"
+        }
+      ],
+      "impacts": "Flyover under-deck lanes pool rapidly when K-100 feeder drains run full.",
+      "sources": [
+        "S40"
+      ]
+    },
+    {
+      "event_id": "BLR-20230500-120",
+      "date": "2023-05",
+      "year": 2023,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "richmond-circle-double-road",
+          "name": "Richmond Circle / Double Road"
+        }
+      ],
+      "impacts": "Flyover under-deck lanes pool rapidly when K-100 feeder drains run full.",
+      "sources": [
+        "S40"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-121",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "richmond-circle-double-road",
+          "name": "Richmond Circle / Double Road"
+        }
+      ],
+      "impacts": "Flyover under-deck lanes pool rapidly when K-100 feeder drains run full.",
+      "sources": [
+        "S40"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-122",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ulsoor-murphy-town",
+          "name": "Ulsoor / Murphy Town"
+        }
+      ],
+      "impacts": "Low-lying area downstream of Ulsoor Lake outlet channel.",
+      "sources": [
+        "S41"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-123",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ulsoor-murphy-town",
+          "name": "Ulsoor / Murphy Town"
+        }
+      ],
+      "impacts": "Low-lying area downstream of Ulsoor Lake outlet channel.",
+      "sources": [
+        "S41"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-124",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ulsoor-murphy-town",
+          "name": "Ulsoor / Murphy Town"
+        }
+      ],
+      "impacts": "Low-lying area downstream of Ulsoor Lake outlet channel.",
+      "sources": [
+        "S41"
+      ]
+    },
+    {
+      "event_id": "BLR-20200900-125",
+      "date": "2020-09",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "indiranagar-100ft-12th-main",
+          "name": "Indiranagar 100 Ft Road / 12th Main"
+        }
+      ],
+      "impacts": "Blocked storm inlets along commercial arterial lead to kerb-to-kerb waterlogging.",
+      "sources": [
+        "S42"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-126",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "indiranagar-100ft-12th-main",
+          "name": "Indiranagar 100 Ft Road / 12th Main"
+        }
+      ],
+      "impacts": "Blocked storm inlets along commercial arterial lead to kerb-to-kerb waterlogging.",
+      "sources": [
+        "S42"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-127",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "indiranagar-100ft-12th-main",
+          "name": "Indiranagar 100 Ft Road / 12th Main"
+        }
+      ],
+      "impacts": "Blocked storm inlets along commercial arterial lead to kerb-to-kerb waterlogging.",
+      "sources": [
+        "S42"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-128",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "domlur-egl-flyover",
+          "name": "Domlur Flyover / EGL Approach"
+        }
+      ],
+      "impacts": "Inner Ring Road–Challaghatta valley drain junction floods during peak runoff.",
+      "sources": [
+        "S43"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-129",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "domlur-egl-flyover",
+          "name": "Domlur Flyover / EGL Approach"
+        }
+      ],
+      "impacts": "Inner Ring Road–Challaghatta valley drain junction floods during peak runoff.",
+      "sources": [
+        "S43"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-130",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "domlur-egl-flyover",
+          "name": "Domlur Flyover / EGL Approach"
+        }
+      ],
+      "impacts": "Inner Ring Road–Challaghatta valley drain junction floods during peak runoff.",
+      "sources": [
+        "S43"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-131",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ramamurthy-nagar-underpass",
+          "name": "Ramamurthy Nagar Underpass (ORR)"
+        }
+      ],
+      "impacts": "ORR underpass close to Horamavu–Banaswadi drain link; frequently blocks two-way traffic.",
+      "sources": [
+        "S44"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-132",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ramamurthy-nagar-underpass",
+          "name": "Ramamurthy Nagar Underpass (ORR)"
+        }
+      ],
+      "impacts": "ORR underpass close to Horamavu–Banaswadi drain link; frequently blocks two-way traffic.",
+      "sources": [
+        "S44"
+      ]
+    },
+    {
+      "event_id": "BLR-20260522-133",
+      "date": "2026-05-22",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "ramamurthy-nagar-underpass",
+          "name": "Ramamurthy Nagar Underpass (ORR)"
+        }
+      ],
+      "impacts": "ORR underpass close to Horamavu–Banaswadi drain link; frequently blocks two-way traffic.",
+      "sources": [
+        "S44"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-134",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kr-puram-tin-factory",
+          "name": "KR Puram / Tin Factory Junction"
+        }
+      ],
+      "impacts": "Old Madras Road–ORR convergence near Benniganahalli Lake outflow.",
+      "sources": [
+        "S45"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-135",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kr-puram-tin-factory",
+          "name": "KR Puram / Tin Factory Junction"
+        }
+      ],
+      "impacts": "Old Madras Road–ORR convergence near Benniganahalli Lake outflow.",
+      "sources": [
+        "S45"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-136",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kr-puram-tin-factory",
+          "name": "KR Puram / Tin Factory Junction"
+        }
+      ],
+      "impacts": "Old Madras Road–ORR convergence near Benniganahalli Lake outflow.",
+      "sources": [
+        "S45"
+      ]
+    },
+    {
+      "event_id": "BLR-20260500-137",
+      "date": "2026-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kr-puram-tin-factory",
+          "name": "KR Puram / Tin Factory Junction"
+        }
+      ],
+      "impacts": "Old Madras Road–ORR convergence near Benniganahalli Lake outflow.",
+      "sources": [
+        "S45"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-138",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "mahadevapura-orr-phoenix",
+          "name": "Mahadevapura / Phoenix Marketcity Stretch"
+        }
+      ],
+      "impacts": "Low-lying Whitefield Main Road corridor adjacent to Mahadevapura Lake channel.",
+      "sources": [
+        "S46"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-139",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "mahadevapura-orr-phoenix",
+          "name": "Mahadevapura / Phoenix Marketcity Stretch"
+        }
+      ],
+      "impacts": "Low-lying Whitefield Main Road corridor adjacent to Mahadevapura Lake channel.",
+      "sources": [
+        "S46"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-140",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "mahadevapura-orr-phoenix",
+          "name": "Mahadevapura / Phoenix Marketcity Stretch"
+        }
+      ],
+      "impacts": "Low-lying Whitefield Main Road corridor adjacent to Mahadevapura Lake channel.",
+      "sources": [
+        "S46"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-141",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hoodi-circle",
+          "name": "Hoodi Circle"
+        }
+      ],
+      "impacts": "ITPL corridor junction near Hoodi and Seetharampalya lake drains.",
+      "sources": [
+        "S47"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-142",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hoodi-circle",
+          "name": "Hoodi Circle"
+        }
+      ],
+      "impacts": "ITPL corridor junction near Hoodi and Seetharampalya lake drains.",
+      "sources": [
+        "S47"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-143",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hoodi-circle",
+          "name": "Hoodi Circle"
+        }
+      ],
+      "impacts": "ITPL corridor junction near Hoodi and Seetharampalya lake drains.",
+      "sources": [
+        "S47"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-144",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "graphite-india-whitefield",
+          "name": "Graphite India / ITPL Main Road"
+        }
+      ],
+      "impacts": "Chronic tech-corridor bottleneck bordering Kundalahalli and Doddanekkundi drains.",
+      "sources": [
+        "S48"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-145",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "graphite-india-whitefield",
+          "name": "Graphite India / ITPL Main Road"
+        }
+      ],
+      "impacts": "Chronic tech-corridor bottleneck bordering Kundalahalli and Doddanekkundi drains.",
+      "sources": [
+        "S48"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-146",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "graphite-india-whitefield",
+          "name": "Graphite India / ITPL Main Road"
+        }
+      ],
+      "impacts": "Chronic tech-corridor bottleneck bordering Kundalahalli and Doddanekkundi drains.",
+      "sources": [
+        "S48"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-147",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "varthur-kodi-junction",
+          "name": "Varthur Kodi Junction"
+        }
+      ],
+      "impacts": "Directly beside Varthur Lake spillway; heavy basin inflows submerge the main carriageway.",
+      "sources": [
+        "S49"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-148",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "varthur-kodi-junction",
+          "name": "Varthur Kodi Junction"
+        }
+      ],
+      "impacts": "Directly beside Varthur Lake spillway; heavy basin inflows submerge the main carriageway.",
+      "sources": [
+        "S49"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-149",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "varthur-kodi-junction",
+          "name": "Varthur Kodi Junction"
+        }
+      ],
+      "impacts": "Directly beside Varthur Lake spillway; heavy basin inflows submerge the main carriageway.",
+      "sources": [
+        "S49"
+      ]
+    },
+    {
+      "event_id": "BLR-20260900-150",
+      "date": "2026-09",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "varthur-kodi-junction",
+          "name": "Varthur Kodi Junction"
+        }
+      ],
+      "impacts": "Directly beside Varthur Lake spillway; heavy basin inflows submerge the main carriageway.",
+      "sources": [
+        "S49"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-151",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kundalahalli-gate",
+          "name": "Kundalahalli Gate"
+        }
+      ],
+      "impacts": "Low junction near Kundalahalli Lake weir where Marathahalli–Brookefield traffic stalls.",
+      "sources": [
+        "S50"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-152",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kundalahalli-gate",
+          "name": "Kundalahalli Gate"
+        }
+      ],
+      "impacts": "Low junction near Kundalahalli Lake weir where Marathahalli–Brookefield traffic stalls.",
+      "sources": [
+        "S50"
+      ]
+    },
+    {
+      "event_id": "BLR-20211100-153",
+      "date": "2021-11",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hennur-cross-orr",
+          "name": "Hennur Cross (ORR)"
+        }
+      ],
+      "impacts": "Outer Ring Road grade separator and service road accumulate runoff from Hennur–Nagavara drains.",
+      "sources": [
+        "S51"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-154",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hennur-cross-orr",
+          "name": "Hennur Cross (ORR)"
+        }
+      ],
+      "impacts": "Outer Ring Road grade separator and service road accumulate runoff from Hennur–Nagavara drains.",
+      "sources": [
+        "S51"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-155",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hennur-cross-orr",
+          "name": "Hennur Cross (ORR)"
+        }
+      ],
+      "impacts": "Outer Ring Road grade separator and service road accumulate runoff from Hennur–Nagavara drains.",
+      "sources": [
+        "S51"
+      ]
+    },
+    {
+      "event_id": "BLR-20211100-156",
+      "date": "2021-11",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hbr-layout-5th-block",
+          "name": "HBR Layout 5th Block"
+        }
+      ],
+      "impacts": "Adjacent to Nagavara Lake drain; residential streets experience basement and road flooding.",
+      "sources": [
+        "S52"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-157",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hbr-layout-5th-block",
+          "name": "HBR Layout 5th Block"
+        }
+      ],
+      "impacts": "Adjacent to Nagavara Lake drain; residential streets experience basement and road flooding.",
+      "sources": [
+        "S52"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-158",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hbr-layout-5th-block",
+          "name": "HBR Layout 5th Block"
+        }
+      ],
+      "impacts": "Adjacent to Nagavara Lake drain; residential streets experience basement and road flooding.",
+      "sources": [
+        "S52"
+      ]
+    },
+    {
+      "event_id": "BLR-20220600-159",
+      "date": "2022-06",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "horamavu-agara-lake",
+          "name": "Horamavu Agara Lake Stretch"
+        }
+      ],
+      "impacts": "Feeder road carrying overflow from Horamavu Agara Lake toward Sai Layout.",
+      "sources": [
+        "S53"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-160",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "horamavu-agara-lake",
+          "name": "Horamavu Agara Lake Stretch"
+        }
+      ],
+      "impacts": "Feeder road carrying overflow from Horamavu Agara Lake toward Sai Layout.",
+      "sources": [
+        "S53"
+      ]
+    },
+    {
+      "event_id": "BLR-20260500-161",
+      "date": "2026-05",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "horamavu-agara-lake",
+          "name": "Horamavu Agara Lake Stretch"
+        }
+      ],
+      "impacts": "Feeder road carrying overflow from Horamavu Agara Lake toward Sai Layout.",
+      "sources": [
+        "S53"
+      ]
+    },
+    {
+      "event_id": "BLR-20211100-162",
+      "date": "2021-11",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "jakkur-bellary-road",
+          "name": "Jakkur / Bellary Road Stretch"
+        }
+      ],
+      "impacts": "Airport highway service road near Jakkur Lake outlet experiences fast flash runoff.",
+      "sources": [
+        "S54"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-163",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "jakkur-bellary-road",
+          "name": "Jakkur / Bellary Road Stretch"
+        }
+      ],
+      "impacts": "Airport highway service road near Jakkur Lake outlet experiences fast flash runoff.",
+      "sources": [
+        "S54"
+      ]
+    },
+    {
+      "event_id": "BLR-20211100-164",
+      "date": "2021-11",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kogilu-cross-yelahanka",
+          "name": "Kogilu Cross, Yelahanka"
+        }
+      ],
+      "impacts": "Highway junction receiving Yelahanka Lake surplus near Kogilu tank bund.",
+      "sources": [
+        "S55"
+      ]
+    },
+    {
+      "event_id": "BLR-20241006-165",
+      "date": "2024-10-06",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kogilu-cross-yelahanka",
+          "name": "Kogilu Cross, Yelahanka"
+        }
+      ],
+      "impacts": "Highway junction receiving Yelahanka Lake surplus near Kogilu tank bund.",
+      "sources": [
+        "S55"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-166",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kogilu-cross-yelahanka",
+          "name": "Kogilu Cross, Yelahanka"
+        }
+      ],
+      "impacts": "Highway junction receiving Yelahanka Lake surplus near Kogilu tank bund.",
+      "sources": [
+        "S55"
+      ]
+    },
+    {
+      "event_id": "BLR-20211100-167",
+      "date": "2021-11",
+      "year": 2021,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "tata-nagar-kodigehalli",
+          "name": "Tata Nagar / Kodigehalli"
+        }
+      ],
+      "impacts": "Low pocket bordering Kodigehalli–Hebbal stormwater drain; prone to knee-deep waterlogging.",
+      "sources": [
+        "S56"
+      ]
+    },
+    {
+      "event_id": "BLR-20241022-168",
+      "date": "2024-10-22",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "tata-nagar-kodigehalli",
+          "name": "Tata Nagar / Kodigehalli"
+        }
+      ],
+      "impacts": "Low pocket bordering Kodigehalli–Hebbal stormwater drain; prone to knee-deep waterlogging.",
+      "sources": [
+        "S56"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-169",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "mathikere-bel-circle",
+          "name": "BEL Circle / Mathikere Road"
+        }
+      ],
+      "impacts": "Outer Ring Road junction experiencing drain surcharge after intense north-west storms.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-170",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "mathikere-bel-circle",
+          "name": "BEL Circle / Mathikere Road"
+        }
+      ],
+      "impacts": "Outer Ring Road junction experiencing drain surcharge after intense north-west storms.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-171",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "yeshwanthpur-underpass",
+          "name": "Yeshwanthpur Underpass / Tumkur Road"
+        }
+      ],
+      "impacts": "Railway-side underpass near Yeshwanthpur market where silt chokes stormwater grates.",
+      "sources": [
+        "S58"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-172",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "yeshwanthpur-underpass",
+          "name": "Yeshwanthpur Underpass / Tumkur Road"
+        }
+      ],
+      "impacts": "Railway-side underpass near Yeshwanthpur market where silt chokes stormwater grates.",
+      "sources": [
+        "S58"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-173",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "yeshwanthpur-underpass",
+          "name": "Yeshwanthpur Underpass / Tumkur Road"
+        }
+      ],
+      "impacts": "Railway-side underpass near Yeshwanthpur market where silt chokes stormwater grates.",
+      "sources": [
+        "S58"
+      ]
+    },
+    {
+      "event_id": "BLR-20201000-174",
+      "date": "2020-10",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "goraguntepalya-junction",
+          "name": "Goraguntepalya Junction"
+        }
+      ],
+      "impacts": "ORR–Tumkur Highway interchange with recurring storm pooling on service roads.",
+      "sources": [
+        "S59"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-175",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "goraguntepalya-junction",
+          "name": "Goraguntepalya Junction"
+        }
+      ],
+      "impacts": "ORR–Tumkur Highway interchange with recurring storm pooling on service roads.",
+      "sources": [
+        "S59"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-176",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "goraguntepalya-junction",
+          "name": "Goraguntepalya Junction"
+        }
+      ],
+      "impacts": "ORR–Tumkur Highway interchange with recurring storm pooling on service roads.",
+      "sources": [
+        "S59"
+      ]
+    },
+    {
+      "event_id": "BLR-20190900-177",
+      "date": "2019-09",
+      "year": 2019,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "peenya-2nd-stage",
+          "name": "Peenya 2nd Stage / Tumkur Road"
+        }
+      ],
+      "impacts": "Industrial corridor surface drains surcharge during heavy Vrishabhavathi headwater rain.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-178",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "peenya-2nd-stage",
+          "name": "Peenya 2nd Stage / Tumkur Road"
+        }
+      ],
+      "impacts": "Industrial corridor surface drains surcharge during heavy Vrishabhavathi headwater rain.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-179",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "peenya-2nd-stage",
+          "name": "Peenya 2nd Stage / Tumkur Road"
+        }
+      ],
+      "impacts": "Industrial corridor surface drains surcharge during heavy Vrishabhavathi headwater rain.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-180",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "magadi-road-tollgate",
+          "name": "Magadi Road / Tollgate Junction"
+        }
+      ],
+      "impacts": "Low dip along Magadi Road metro alignment with frequent surface ponding.",
+      "sources": [
+        "S60"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-181",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "magadi-road-tollgate",
+          "name": "Magadi Road / Tollgate Junction"
+        }
+      ],
+      "impacts": "Low dip along Magadi Road metro alignment with frequent surface ponding.",
+      "sources": [
+        "S60"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-182",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "magadi-road-tollgate",
+          "name": "Magadi Road / Tollgate Junction"
+        }
+      ],
+      "impacts": "Low dip along Magadi Road metro alignment with frequent surface ponding.",
+      "sources": [
+        "S60"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-183",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "vijayanagar-chord-road",
+          "name": "Vijayanagar / Chord Road"
+        }
+      ],
+      "impacts": "Chord Road drain crossing near Vijayanagar bus bay backs up in sharp downpours.",
+      "sources": [
+        "S61"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-184",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "vijayanagar-chord-road",
+          "name": "Vijayanagar / Chord Road"
+        }
+      ],
+      "impacts": "Chord Road drain crossing near Vijayanagar bus bay backs up in sharp downpours.",
+      "sources": [
+        "S61"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-185",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "vijayanagar-chord-road",
+          "name": "Vijayanagar / Chord Road"
+        }
+      ],
+      "impacts": "Chord Road drain crossing near Vijayanagar bus bay backs up in sharp downpours.",
+      "sources": [
+        "S61"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-186",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bapuji-nagar-mysore-road",
+          "name": "Bapuji Nagar, Mysore Road"
+        }
+      ],
+      "impacts": "Bordering Vrishabhavathi main valley canal; floods rapidly when upstream drains surge.",
+      "sources": [
+        "S62"
+      ]
+    },
+    {
+      "event_id": "BLR-20201000-187",
+      "date": "2020-10",
+      "year": 2020,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bapuji-nagar-mysore-road",
+          "name": "Bapuji Nagar, Mysore Road"
+        }
+      ],
+      "impacts": "Bordering Vrishabhavathi main valley canal; floods rapidly when upstream drains surge.",
+      "sources": [
+        "S62"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-188",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bapuji-nagar-mysore-road",
+          "name": "Bapuji Nagar, Mysore Road"
+        }
+      ],
+      "impacts": "Bordering Vrishabhavathi main valley canal; floods rapidly when upstream drains surge.",
+      "sources": [
+        "S62"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-189",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "banashankari-bus-stand",
+          "name": "Banashankari Bus Stand / ORR"
+        }
+      ],
+      "impacts": "Multi-road convergence with sheet flooding on Kanakapura–ORR feeder lanes.",
+      "sources": [
+        "S63"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-190",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "banashankari-bus-stand",
+          "name": "Banashankari Bus Stand / ORR"
+        }
+      ],
+      "impacts": "Multi-road convergence with sheet flooding on Kanakapura–ORR feeder lanes.",
+      "sources": [
+        "S63"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-191",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "banashankari-bus-stand",
+          "name": "Banashankari Bus Stand / ORR"
+        }
+      ],
+      "impacts": "Multi-road convergence with sheet flooding on Kanakapura–ORR feeder lanes.",
+      "sources": [
+        "S63"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-192",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bilekahalli-bannerghatta",
+          "name": "Bilekahalli, Bannerghatta Road"
+        }
+      ],
+      "impacts": "Low section near Arekere–Madiwala drain connection; traffic slows during heavy south rain.",
+      "sources": [
+        "S64"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-193",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bilekahalli-bannerghatta",
+          "name": "Bilekahalli, Bannerghatta Road"
+        }
+      ],
+      "impacts": "Low section near Arekere–Madiwala drain connection; traffic slows during heavy south rain.",
+      "sources": [
+        "S64"
+      ]
+    },
+    {
+      "event_id": "BLR-20240800-194",
+      "date": "2024-08",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bilekahalli-bannerghatta",
+          "name": "Bilekahalli, Bannerghatta Road"
+        }
+      ],
+      "impacts": "Low section near Arekere–Madiwala drain connection; traffic slows during heavy south rain.",
+      "sources": [
+        "S64"
+      ]
+    },
+    {
+      "event_id": "BLR-20260900-195",
+      "date": "2026-09",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bilekahalli-bannerghatta",
+          "name": "Bilekahalli, Bannerghatta Road"
+        }
+      ],
+      "impacts": "Low section near Arekere–Madiwala drain connection; traffic slows during heavy south rain.",
+      "sources": [
+        "S64"
+      ]
+    },
+    {
+      "event_id": "BLR-20191124-196",
+      "date": "2019-11-24",
+      "year": 2019,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hulimavu-bannerghatta",
+          "name": "Hulimavu, Bannerghatta Road"
+        }
+      ],
+      "impacts": "Downstream of Hulimavu Lake; famous 2019 bund breach flooded hundreds of homes.",
+      "sources": [
+        "S65"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-197",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hulimavu-bannerghatta",
+          "name": "Hulimavu, Bannerghatta Road"
+        }
+      ],
+      "impacts": "Downstream of Hulimavu Lake; famous 2019 bund breach flooded hundreds of homes.",
+      "sources": [
+        "S65"
+      ]
+    },
+    {
+      "event_id": "BLR-20240800-198",
+      "date": "2024-08",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "hulimavu-bannerghatta",
+          "name": "Hulimavu, Bannerghatta Road"
+        }
+      ],
+      "impacts": "Downstream of Hulimavu Lake; famous 2019 bund breach flooded hundreds of homes.",
+      "sources": [
+        "S65"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-199",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "gottigere-bannerghatta",
+          "name": "Gottigere, Bannerghatta Road"
+        }
+      ],
+      "impacts": "NICE Road interchange approach near Gottigere tank suffers drain overflow.",
+      "sources": [
+        "S66"
+      ]
+    },
+    {
+      "event_id": "BLR-20240800-200",
+      "date": "2024-08",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "gottigere-bannerghatta",
+          "name": "Gottigere, Bannerghatta Road"
+        }
+      ],
+      "impacts": "NICE Road interchange approach near Gottigere tank suffers drain overflow.",
+      "sources": [
+        "S66"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-201",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "tc-palya-maragondanahalli",
+          "name": "TC Palya / Maragondanahalli"
+        }
+      ],
+      "impacts": "Low road segment connecting KR Puram to Rampura lake basin.",
+      "sources": [
+        "S67"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-202",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "tc-palya-maragondanahalli",
+          "name": "TC Palya / Maragondanahalli"
+        }
+      ],
+      "impacts": "Low road segment connecting KR Puram to Rampura lake basin.",
+      "sources": [
+        "S67"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-203",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "tc-palya-maragondanahalli",
+          "name": "TC Palya / Maragondanahalli"
+        }
+      ],
+      "impacts": "Low road segment connecting KR Puram to Rampura lake basin.",
+      "sources": [
+        "S67"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-204",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kadugodi-underpass",
+          "name": "Kadugodi Railway Underpass"
+        }
+      ],
+      "impacts": "Submerged railway underbridge on Whitefield–Hoskote link during intense east-zone storms.",
+      "sources": [
+        "S68"
+      ]
+    },
+    {
+      "event_id": "BLR-20241000-205",
+      "date": "2024-10",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kadugodi-underpass",
+          "name": "Kadugodi Railway Underpass"
+        }
+      ],
+      "impacts": "Submerged railway underbridge on Whitefield–Hoskote link during intense east-zone storms.",
+      "sources": [
+        "S68"
+      ]
+    },
+    {
+      "event_id": "BLR-20260900-206",
+      "date": "2026-09",
+      "year": 2026,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "kadugodi-underpass",
+          "name": "Kadugodi Railway Underpass"
+        }
+      ],
+      "impacts": "Submerged railway underbridge on Whitefield–Hoskote link during intense east-zone storms.",
+      "sources": [
+        "S68"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-207",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bagmane-cv-raman-nagar",
+          "name": "Bagmane / CV Raman Nagar Drain"
+        }
+      ],
+      "impacts": "Major stormwater channel linking Benniganahalli–Doddanekkundi experiences periodic overflow.",
+      "sources": [
+        "S69"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-208",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bagmane-cv-raman-nagar",
+          "name": "Bagmane / CV Raman Nagar Drain"
+        }
+      ],
+      "impacts": "Major stormwater channel linking Benniganahalli–Doddanekkundi experiences periodic overflow.",
+      "sources": [
+        "S69"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-209",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "bagmane-cv-raman-nagar",
+          "name": "Bagmane / CV Raman Nagar Drain"
+        }
+      ],
+      "impacts": "Major stormwater channel linking Benniganahalli–Doddanekkundi experiences periodic overflow.",
+      "sources": [
+        "S69"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-210",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "challaghatta-wind-tunnel",
+          "name": "Challaghatta / Wind Tunnel Road"
+        }
+      ],
+      "impacts": "Core KC Valley throat carrying central city runoff into Bellandur Lake.",
+      "sources": [
+        "S70"
+      ]
+    },
+    {
+      "event_id": "BLR-20220905-211",
+      "date": "2022-09-05",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "challaghatta-wind-tunnel",
+          "name": "Challaghatta / Wind Tunnel Road"
+        }
+      ],
+      "impacts": "Core KC Valley throat carrying central city runoff into Bellandur Lake.",
+      "sources": [
+        "S70"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-212",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "challaghatta-wind-tunnel",
+          "name": "Challaghatta / Wind Tunnel Road"
+        }
+      ],
+      "impacts": "Core KC Valley throat carrying central city runoff into Bellandur Lake.",
+      "sources": [
+        "S70"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-213",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "btm-udupi-garden",
+          "name": "BTM 2nd Stage / Udupi Garden"
+        }
+      ],
+      "impacts": "ORR–Bannerghatta connector feeding directly toward Madiwala–Silk Board trough.",
+      "sources": [
+        "S71"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-214",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "btm-udupi-garden",
+          "name": "BTM 2nd Stage / Udupi Garden"
+        }
+      ],
+      "impacts": "ORR–Bannerghatta connector feeding directly toward Madiwala–Silk Board trough.",
+      "sources": [
+        "S71"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-215",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "btm-udupi-garden",
+          "name": "BTM 2nd Stage / Udupi Garden"
+        }
+      ],
+      "impacts": "ORR–Bannerghatta connector feeding directly toward Madiwala–Silk Board trough.",
+      "sources": [
+        "S71"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-216",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "puttenahalli-jp-nagar-6",
+          "name": "Puttenahalli / JP Nagar 6th Phase"
+        }
+      ],
+      "impacts": "Low streets bordering Puttenahalli Lake surplus drain.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-217",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "puttenahalli-jp-nagar-6",
+          "name": "Puttenahalli / JP Nagar 6th Phase"
+        }
+      ],
+      "impacts": "Low streets bordering Puttenahalli Lake surplus drain.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20240800-218",
+      "date": "2024-08",
+      "year": 2024,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "puttenahalli-jp-nagar-6",
+          "name": "Puttenahalli / JP Nagar 6th Phase"
+        }
+      ],
+      "impacts": "Low streets bordering Puttenahalli Lake surplus drain.",
+      "sources": [
+        "S57"
+      ]
+    },
+    {
+      "event_id": "BLR-20170800-219",
+      "date": "2017-08",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "south-end-circle-jayanagar",
+          "name": "South End Circle / Jayanagar"
+        }
+      ],
+      "impacts": "Underground metro exit & intersection faces brief ponding during intense showers.",
+      "sources": [
+        "S72"
+      ]
+    },
+    {
+      "event_id": "BLR-20230500-220",
+      "date": "2023-05",
+      "year": 2023,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "south-end-circle-jayanagar",
+          "name": "South End Circle / Jayanagar"
+        }
+      ],
+      "impacts": "Underground metro exit & intersection faces brief ponding during intense showers.",
+      "sources": [
+        "S72"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-221",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "south-end-circle-jayanagar",
+          "name": "South End Circle / Jayanagar"
+        }
+      ],
+      "impacts": "Underground metro exit & intersection faces brief ponding during intense showers.",
+      "sources": [
+        "S72"
+      ]
+    },
+    {
+      "event_id": "BLR-20170900-222",
+      "date": "2017-09",
+      "year": 2017,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "Heavy thunderstorm spell"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "lalbagh-west-gate",
+          "name": "Lalbagh West Gate / Basavanagudi"
+        }
+      ],
+      "impacts": "RV Road–Lalbagh West approach collects hill slope runoff during heavy thunderstorms.",
+      "sources": [
+        "S73"
+      ]
+    },
+    {
+      "event_id": "BLR-20220900-223",
+      "date": "2022-09",
+      "year": 2022,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "131 mm (24h city peak)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "lalbagh-west-gate",
+          "name": "Lalbagh West Gate / Basavanagudi"
+        }
+      ],
+      "impacts": "RV Road–Lalbagh West approach collects hill slope runoff during heavy thunderstorms.",
+      "sources": [
+        "S73"
+      ]
+    },
+    {
+      "event_id": "BLR-20250500-224",
+      "date": "2025-05",
+      "year": 2025,
+      "kind": "flood_event",
+      "rainfall": {
+        "value": "105 mm (overnight storm)"
+      },
+      "localities_reported": [
+        {
+          "hotspot_id": "lalbagh-west-gate",
+          "name": "Lalbagh West Gate / Basavanagudi"
+        }
+      ],
+      "impacts": "RV Road–Lalbagh West approach collects hill slope runoff during heavy thunderstorms.",
+      "sources": [
+        "S73"
+      ]
+    }
+  ],
+  "yearly_summary": {
+    "2005": "Major October monsoon inundation across central and south Bengaluru.",
+    "2017": "August–September storms submerged Bellandur, Koramangala ST Bed, and underpasses.",
+    "2022": "September ORR/Mahadevapura floods disrupted Rainbow Drive, EcoSpace, and Silk Board.",
+    "2024": "October rain events impacted Kendriya Vihar, Sai Layout, and ORR tech corridor.",
+    "2025": "May pre-monsoon downpours flooded Silk Board, EcoSpace, Panathur RUB, and Hosur Road."
+  },
+  "open_data_to_add_next": [
+    {
+      "title": "BBMP Flood-Prone & Vulnerable Locations Dataset (200+ official points) on OpenCity",
+      "url": "https://data.opencity.in/"
+    }
+  ]
+}

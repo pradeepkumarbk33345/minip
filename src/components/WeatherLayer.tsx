@@ -11,9 +11,9 @@ import {
 
 const WEATHER_PANE_NAME = 'weatherPane';
 const WEATHER_PANE_Z_INDEX = '350';
-const TEMP_LABEL_MIN_ZOOM = 12;
+const TEMP_LABEL_MIN_ZOOM = 13;
 const OPEN_METEO_ATTRIBUTION =
-  'Weather data &copy; <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0)';
+  '<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>';
 
 interface WeatherLayerProps {
   map: L.Map | null;

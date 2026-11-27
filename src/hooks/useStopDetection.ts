@@ -21,6 +21,8 @@ export interface UseStopDetectionParams {
 export interface UseStopDetectionResult {
   stopPromptOpen: boolean;
   stopLocation: GeoPoint | null;
+  stopDurationMs: number;
+  getStopDurationMs: () => number;
   openSimulatedStop: () => void;
   recordPromptHandled: () => void;
 }
@@ -34,6 +36,8 @@ export function useStopDetection({
 }: UseStopDetectionParams): UseStopDetectionResult {
   const [stopPromptOpen, setStopPromptOpen] = useState<boolean>(false);
   const [stopLocation, setStopLocation] = useState<GeoPoint | null>(null);
+  const [stopPromptOpenedAt, setStopPromptOpenedAt] = useState<number | null>(null);
+  const [anchorDurationAtOpenMs, setAnchorDurationAtOpenMs] = useState<number>(0);
 
   const detectionStateRef = useRef<StopDetectionState>(
     createInitialStopDetectionState()
@@ -44,6 +48,8 @@ export function useStopDetection({
   const routeCoordinatesRef = useRef(routeCoordinates);
   const destinationRef = useRef(destination);
   const stopPromptOpenRef = useRef(stopPromptOpen);
+  const stopPromptOpenedAtRef = useRef<number | null>(null);
+  const anchorDurationAtOpenMsRef = useRef<number>(0);
 
   useEffect(() => {
     routeCoordinatesRef.current = routeCoordinates;
@@ -66,8 +72,12 @@ export function useStopDetection({
         detectionStateRef.current = createInitialStopDetectionState();
         lastFedFixRef.current = null;
         stopPromptOpenRef.current = false;
+        stopPromptOpenedAtRef.current = null;
+        anchorDurationAtOpenMsRef.current = 0;
         setStopPromptOpen(false);
         setStopLocation(null);
+        setStopPromptOpenedAt(null);
+        setAnchorDurationAtOpenMs(0);
       }
       wasTripActiveRef.current = false;
       return;
@@ -78,8 +88,12 @@ export function useStopDetection({
       detectionStateRef.current = createInitialStopDetectionState();
       lastFedFixRef.current = null;
       stopPromptOpenRef.current = false;
+      stopPromptOpenedAtRef.current = null;
+      anchorDurationAtOpenMsRef.current = 0;
       setStopPromptOpen(false);
       setStopLocation(null);
+      setStopPromptOpenedAt(null);
+      setAnchorDurationAtOpenMs(0);
     }
 
     if (gpsActive && lastPosition && lastPosition !== lastFedFixRef.current) {
@@ -107,12 +121,19 @@ export function useStopDetection({
       });
 
       if (shouldOpen && state.anchor) {
+        const now = Date.now();
+        const anchorMs =
+          state.anchorSince !== null ? Math.max(0, now - state.anchorSince) : 0;
         stopPromptOpenRef.current = true;
+        anchorDurationAtOpenMsRef.current = anchorMs;
+        stopPromptOpenedAtRef.current = now;
         setStopLocation({
           lat: state.anchor.lat,
           lng: state.anchor.lng,
           accuracy: state.anchor.accuracy,
         });
+        setAnchorDurationAtOpenMs(anchorMs);
+        setStopPromptOpenedAt(now);
         setStopPromptOpen(true);
       }
     };
@@ -133,20 +154,47 @@ export function useStopDetection({
       });
     }
     stopPromptOpenRef.current = false;
+    stopPromptOpenedAtRef.current = null;
+    anchorDurationAtOpenMsRef.current = 0;
     setStopPromptOpen(false);
     setStopLocation(null);
+    setStopPromptOpenedAt(null);
+    setAnchorDurationAtOpenMs(0);
   }, [lastPosition, stopLocation]);
 
   const openSimulatedStop = useCallback(() => {
     if (!lastPosition) return;
+    const now = Date.now();
+    const state = detectionStateRef.current;
+    const anchorMs =
+      state.anchorSince !== null ? Math.max(0, now - state.anchorSince) : 0;
     stopPromptOpenRef.current = true;
+    anchorDurationAtOpenMsRef.current = anchorMs;
+    stopPromptOpenedAtRef.current = now;
     setStopLocation(lastPosition);
+    setAnchorDurationAtOpenMs(anchorMs);
+    setStopPromptOpenedAt(now);
     setStopPromptOpen(true);
   }, [lastPosition]);
+
+  const getStopDurationMs = useCallback(() => {
+    if (stopPromptOpenedAtRef.current === null) return 0;
+    return (
+      anchorDurationAtOpenMsRef.current +
+      Math.max(0, Date.now() - stopPromptOpenedAtRef.current)
+    );
+  }, []);
+
+  const stopDurationMs =
+    stopPromptOpenedAt !== null
+      ? anchorDurationAtOpenMs + Math.max(0, Date.now() - stopPromptOpenedAt)
+      : 0;
 
   return {
     stopPromptOpen,
     stopLocation,
+    stopDurationMs,
+    getStopDurationMs,
     openSimulatedStop,
     recordPromptHandled,
   };

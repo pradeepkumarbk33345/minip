@@ -4,6 +4,7 @@ import {
   RoadReport,
   formatReportAge,
   formatReportRemaining,
+  formatStoppedDuration,
   getExpiryMs,
   isReportActive,
 } from './reports';
@@ -29,6 +30,8 @@ test('isReportActive checks expiry timestamp strictly against now', () => {
     accuracy: 15,
     createdAt: 1000,
     expiresAt: 5000,
+    stoppedForMs: 135_000,
+    nearestHotspotId: 'silk-board-junction',
     source: 'stop_prompt',
   };
 
@@ -50,4 +53,8 @@ test('formatReportAge and formatReportRemaining format human durations cleanly',
   assert.equal(formatReportRemaining(base + 2 * HOUR + 48 * MIN, base), 'Expires in 2 h 48 min');
   assert.equal(formatReportRemaining(base + 30 * MIN, base), 'Expires in 30 min');
   assert.equal(formatReportRemaining(base - 1000, base), 'Expired');
+
+  assert.equal(formatStoppedDuration(35_000), '35 s');
+  assert.equal(formatStoppedDuration(180_000), '3 min');
+  assert.equal(formatStoppedDuration(null), '—');
 });

@@ -1,4 +1,10 @@
 import { calculateDistanceMeters, isValidCoordinate } from './geolocation';
+import {
+  distanceToPolylineMeters,
+  distanceToSegmentMeters,
+} from './geo';
+
+export { distanceToPolylineMeters, distanceToSegmentMeters };
 
 export const STOP_RADIUS_METERS = 30;
 export const STOP_MAX_RADIUS_METERS = 80;
@@ -49,64 +55,6 @@ export function getEffectiveStopRadius(accuracy: number): number {
     STOP_MAX_RADIUS_METERS,
     Math.max(STOP_RADIUS_METERS, safeAccuracy)
   );
-}
-
-/**
- * Shortest distance in meters from a point to a single segment [a, b] ([lat, lng])
- * using an equirectangular local projection (accurate at city scale).
- */
-export function distanceToSegmentMeters(
-  point: { lat: number; lng: number },
-  a: readonly [number, number],
-  b: readonly [number, number]
-): number {
-  const latRad = (point.lat * Math.PI) / 180;
-  const metersPerDegLat = 111_132.92;
-  const metersPerDegLng = 111_412.84 * Math.cos(latRad);
-
-  const ax = (a[1] - point.lng) * metersPerDegLng;
-  const ay = (a[0] - point.lat) * metersPerDegLat;
-  const bx = (b[1] - point.lng) * metersPerDegLng;
-  const by = (b[0] - point.lat) * metersPerDegLat;
-
-  const dx = bx - ax;
-  const dy = by - ay;
-  const lenSq = dx * dx + dy * dy;
-
-  if (lenSq <= 0) {
-    return Math.hypot(ax, ay);
-  }
-
-  const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lenSq));
-  const closestX = ax + t * dx;
-  const closestY = ay + t * dy;
-
-  return Math.hypot(closestX, closestY);
-}
-
-export function distanceToPolylineMeters(
-  point: { lat: number; lng: number },
-  coordinates: readonly [number, number][]
-): number {
-  if (!isValidCoordinate(point.lat, point.lng) || coordinates.length === 0) {
-    return Number.POSITIVE_INFINITY;
-  }
-
-  if (coordinates.length === 1) {
-    return calculateDistanceMeters(point, {
-      lat: coordinates[0][0],
-      lng: coordinates[0][1],
-    });
-  }
-
-  let minDistance = Number.POSITIVE_INFINITY;
-  for (let i = 0; i < coordinates.length - 1; i++) {
-    const d = distanceToSegmentMeters(point, coordinates[i], coordinates[i + 1]);
-    if (d < minDistance) {
-      minDistance = d;
-    }
-  }
-  return minDistance;
 }
 
 export function updateStopDetectionWithFix(
