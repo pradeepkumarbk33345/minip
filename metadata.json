@@ -1,0 +1,6 @@
+{
+  "name": "Bengaluru Live Map",
+  "description": "FloodRoute Bengaluru: interactive OpenStreetMap with real-time browser GPS tracking and locality-wise live rainfall and weather.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
