@@ -48,6 +48,7 @@ export interface LayersPanelContentProps {
   ) => void;
   onPickSimCenterMode: () => void;
   onClose?: () => void;
+  changeLog?: any[];
 }
 
 interface SwitchRowProps {

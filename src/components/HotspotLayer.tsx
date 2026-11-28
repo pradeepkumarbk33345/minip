@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import {
   FLOOD_RISK_CONFIG,
@@ -10,7 +10,8 @@ import {
   isRiskActive,
 } from '../utils/floodRisk';
 import { formatTimeHHMM } from '../utils/weather';
-import { useOverlayInsets } from './layout/MapOverlayLayout';
+import { calculateDistanceMeters, GeoPoint } from '../utils/geolocation';
+import { FeedbackType } from '../shared/hotspotFeedback';
 
 const HOTSPOT_PANE_NAME = 'hotspotPane';
 const HOTSPOT_PANE_Z_INDEX = '386';
@@ -21,6 +22,10 @@ interface HotspotLayerProps {
   visible: boolean;
   rainUpdatedAt: Date | null;
   simulation: RainSimulationState;
+  livePosition: GeoPoint | null;
+  communityOverrides: Record<string, any>;
+  onSubmitFeedback: (hotspotId: string, type: FeedbackType) => Promise<void>;
+  onShowToast: (message: string) => void;
 }
 
 const RISK_LABELS: Record<HotspotRiskLevel, string> = {
@@ -82,7 +87,11 @@ function formatTooltipText(assessed: AssessedHotspot): string {
 
 function buildHotspotPopupElement(
   assessed: AssessedHotspot,
-  rainUpdatedAt: Date | null
+  rainUpdatedAt: Date | null,
+  livePosition: GeoPoint | null,
+  communityData: any,
+  onSubmitFeedback: (hotspotId: string, type: FeedbackType) => Promise<void>,
+  onShowToast: (message: string) => void
 ): HTMLElement {
   const {
     hotspot,
@@ -113,12 +122,95 @@ function buildHotspotPopupElement(
   header.append(title, sub);
   container.append(header);
 
+  // Community badge & status
+  const comm = communityData?.[hotspot.id];
+  if (comm && comm.status !== 'normal') {
+    const badge = document.createElement('div');
+    badge.className = `hotspot-popup-badge badge-${comm.status}`;
+    badge.textContent =
+      comm.status === 'confirmed'
+        ? 'Recently confirmed'
+        : comm.status === 'improving'
+          ? 'Improving'
+          : comm.status === 'dormant'
+            ? 'Dormant (no recent flooding)'
+            : '';
+    if (badge.textContent) container.append(badge);
+  } else if ((hotspot as any).source === 'community') {
+    const badge = document.createElement('div');
+    badge.className = 'hotspot-popup-badge badge-community';
+    badge.textContent = 'Community-reported';
+    container.append(badge);
+  }
+
   const statusLine = document.createElement('p');
   statusLine.className = `hotspot-popup-status hotspot-status-${risk}`;
   statusLine.textContent = isActive
     ? `${RISK_LABELS[risk]} · ${delayRangeLabel}`
     : RISK_LABELS[risk];
   container.append(statusLine);
+
+  if (comm && comm.distinctDevices > 0) {
+    const commSummary = document.createElement('p');
+    commSummary.className = 'hotspot-popup-comm-summary';
+    commSummary.textContent = `${comm.distinctDevices} community reports · score ${comm.score}`;
+    container.append(commSummary);
+  }
+
+  // Feedback section
+  const feedbackWrap = document.createElement('div');
+  feedbackWrap.className = 'hotspot-feedback-wrap';
+
+  const feedbackHeading = document.createElement('h4');
+  feedbackHeading.className = 'hotspot-feedback-heading';
+  feedbackHeading.textContent = 'Is this spot waterlogged right now?';
+  feedbackWrap.append(feedbackHeading);
+
+  const distance = livePosition
+    ? calculateDistanceMeters(livePosition.lat, livePosition.lng, hotspot.lat, hotspot.lng)
+    : null;
+  const isWithin300m = distance !== null && distance <= 300;
+
+  const btnRow = document.createElement('div');
+  btnRow.className = 'hotspot-feedback-buttons';
+
+  const btnYes = document.createElement('button');
+  btnYes.className = 'btn-feedback btn-yes';
+  btnYes.textContent = 'Yes, waterlogged';
+
+  const btnNo = document.createElement('button');
+  btnNo.className = 'btn-feedback btn-no';
+  btnNo.textContent = "No, it's clear";
+
+  const btnFixed = document.createElement('button');
+  btnFixed.className = 'btn-feedback btn-fixed';
+  btnFixed.textContent = 'This spot has been fixed';
+
+  if (!isWithin300m) {
+    btnYes.disabled = true;
+    btnNo.disabled = true;
+    btnFixed.disabled = true;
+    const hint = document.createElement('p');
+    hint.className = 'hotspot-feedback-hint';
+    hint.textContent = 'Go within 300 m of this spot to give feedback';
+    feedbackWrap.append(hint);
+  } else {
+    const handleVote = async (type: FeedbackType) => {
+      btnYes.disabled = true;
+      btnNo.disabled = true;
+      btnFixed.disabled = true;
+      const res = await onSubmitFeedback(hotspot.id, type);
+      onShowToast(res.message);
+    };
+
+    btnYes.onclick = () => handleVote('still_floods');
+    btnNo.onclick = () => handleVote('clear_now');
+    btnFixed.onclick = () => handleVote('fixed_claim');
+  }
+
+  btnRow.append(btnYes, btnNo, btnFixed);
+  feedbackWrap.append(btnRow);
+  container.append(feedbackWrap);
 
   if (reasons.length > 0) {
     const reasonEl = document.createElement('p');
@@ -208,6 +300,10 @@ export function HotspotLayer({
   visible,
   rainUpdatedAt,
   simulation,
+  livePosition,
+  communityOverrides,
+  onSubmitFeedback,
+  onShowToast,
 }: HotspotLayerProps) {
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const markersByIdRef = useRef<
@@ -220,211 +316,85 @@ export function HotspotLayer({
       }
     >
   >(new Map());
-  const simCircleRef = useRef<L.Circle | null>(null);
-  const paneRef = useRef<HTMLElement | null>(null);
-  const [mapZoom, setMapZoom] = useState<number>(() => (map ? map.getZoom() : 12));
-  const overlayInsets = useOverlayInsets();
-  const overlayInsetsRef = useRef(overlayInsets);
-
-  useEffect(() => {
-    overlayInsetsRef.current = overlayInsets;
-    for (const entry of markersByIdRef.current.values()) {
-      const popup = entry.marker.getPopup();
-      if (popup) {
-        popup.options.autoPanPaddingTopLeft = L.point(
-          overlayInsets.paddingTopLeft[0],
-          overlayInsets.paddingTopLeft[1]
-        );
-        popup.options.autoPanPaddingBottomRight = L.point(
-          overlayInsets.paddingBottomRight[0],
-          overlayInsets.paddingBottomRight[1]
-        );
-      }
-    }
-  }, [overlayInsets]);
 
   useEffect(() => {
     if (!map) return;
-
-    setMapZoom(map.getZoom());
-    const handleZoomEnd = () => {
-      setMapZoom(map.getZoom());
-    };
-    map.on('zoomend', handleZoomEnd);
-
     let pane = map.getPane(HOTSPOT_PANE_NAME);
     if (!pane) {
       pane = map.createPane(HOTSPOT_PANE_NAME);
+      pane.style.zIndex = HOTSPOT_PANE_Z_INDEX;
     }
-    pane.style.zIndex = HOTSPOT_PANE_Z_INDEX;
-    paneRef.current = pane;
 
-    const layerGroup = L.layerGroup();
-    layerGroupRef.current = layerGroup;
+    const group = L.layerGroup();
+    group.addTo(map);
+    layerGroupRef.current = group;
 
     return () => {
-      map.off('zoomend', handleZoomEnd);
-      layerGroup.clearLayers();
-      layerGroup.removeFrom(map);
-      markersByIdRef.current.clear();
-      simCircleRef.current?.removeFrom(map);
-      simCircleRef.current = null;
+      group.remove();
       layerGroupRef.current = null;
-      if (paneRef.current) {
-        paneRef.current.replaceChildren();
-        paneRef.current = null;
-      }
+      markersByIdRef.current.clear();
     };
   }, [map]);
 
   useEffect(() => {
-    const layerGroup = layerGroupRef.current;
-    if (!map || !layerGroup) return;
+    const group = layerGroupRef.current;
+    if (!group) return;
 
-    if (!visible) {
-      if (map.hasLayer(layerGroup)) {
-        layerGroup.removeFrom(map);
-      }
-      return;
-    }
+    group.clearLayers();
+    markersByIdRef.current.clear();
 
-    if (!map.hasLayer(layerGroup)) {
-      layerGroup.addTo(map);
-    }
-
-    const showInactive = mapZoom >= 13;
-    const activeIds = new Set<string>();
+    if (!visible) return;
 
     for (const assessed of hotspots) {
       const { hotspot, risk, isApproximate } = assessed;
-      if (risk === 'inactive' && !showInactive) {
+      if (!isValidCoordinate(hotspot.lat, hotspot.lng)) continue;
+
+      const commState = communityOverrides[hotspot.id];
+      if (commState && commState.status === 'dormant') {
+        // Hide dormant spots in simple view or show grey
         continue;
       }
-      activeIds.add(hotspot.id);
 
-      const tooltipText = formatTooltipText(assessed);
-      const zOffset = isRiskActive(risk) ? 120 : risk === 'watch' ? 60 : 0;
-      const existing = markersByIdRef.current.get(hotspot.id);
+      const icon = createHotspotDivIcon(risk);
+      const marker = L.marker([hotspot.lat, hotspot.lng], {
+        icon,
+        pane: HOTSPOT_PANE_NAME,
+      });
 
-      if (existing) {
-        existing.marker.setLatLng([hotspot.lat, hotspot.lng]);
-        if (existing.risk !== risk) {
-          existing.marker.setIcon(createHotspotDivIcon(risk));
-          existing.risk = risk;
-        }
-        existing.marker.setZIndexOffset(zOffset);
-        existing.marker.setTooltipContent(tooltipText);
-        existing.marker.setPopupContent(
-          buildHotspotPopupElement(assessed, rainUpdatedAt)
-        );
+      marker.bindTooltip(formatTooltipText(assessed), {
+        direction: 'top',
+        offset: [0, -10],
+      });
 
-        if (isApproximate && existing.approxCircle) {
-          existing.approxCircle.setLatLng([hotspot.lat, hotspot.lng]);
-          existing.approxCircle.setRadius(hotspot.locationErrorM);
-          existing.approxCircle.setStyle({
-            color: APPROX_CIRCLE_COLORS[risk],
-            opacity: isRiskActive(risk) || risk === 'watch' ? 0.65 : 0.25,
-            fillColor: APPROX_CIRCLE_COLORS[risk],
-            fillOpacity: isRiskActive(risk) ? 0.08 : 0.02,
-          });
-        }
-      } else {
-        let approxCircle: L.Circle | null = null;
-        if (isApproximate) {
-          approxCircle = L.circle([hotspot.lat, hotspot.lng], {
-            pane: HOTSPOT_PANE_NAME,
-            radius: hotspot.locationErrorM,
-            color: APPROX_CIRCLE_COLORS[risk],
-            weight: 1.5,
-            dashArray: '5 5',
-            opacity: isRiskActive(risk) || risk === 'watch' ? 0.65 : 0.25,
-            fillColor: APPROX_CIRCLE_COLORS[risk],
-            fillOpacity: isRiskActive(risk) ? 0.08 : 0.02,
-            interactive: false,
-          });
-          approxCircle.addTo(layerGroup);
-        }
+      const popupEl = buildHotspotPopupElement(
+        assessed,
+        rainUpdatedAt,
+        livePosition,
+        communityOverrides,
+        onSubmitFeedback,
+        onShowToast
+      );
+      marker.bindPopup(popupEl, { maxWidth: 320, className: 'hotspot-popup-pane' });
 
-        const marker = L.marker([hotspot.lat, hotspot.lng], {
+      let approxCircle: L.Circle | null = null;
+      if (isApproximate && hotspot.locationErrorM > 0) {
+        approxCircle = L.circle([hotspot.lat, hotspot.lng], {
+          radius: hotspot.locationErrorM,
+          color: APPROX_CIRCLE_COLORS[risk],
+          weight: 1,
+          opacity: 0.5,
+          fillColor: APPROX_CIRCLE_COLORS[risk],
+          fillOpacity: 0.1,
           pane: HOTSPOT_PANE_NAME,
-          icon: createHotspotDivIcon(risk),
-          zIndexOffset: zOffset,
-        });
-
-        marker.bindTooltip(tooltipText, {
-          direction: 'top',
-          offset: [0, -8],
-          pane: HOTSPOT_PANE_NAME,
-        });
-
-        marker.bindPopup(buildHotspotPopupElement(assessed, rainUpdatedAt), {
-          maxWidth: 300,
-          closeButton: true,
-          autoPanPaddingTopLeft: L.point(
-            overlayInsetsRef.current.paddingTopLeft[0],
-            overlayInsetsRef.current.paddingTopLeft[1]
-          ),
-          autoPanPaddingBottomRight: L.point(
-            overlayInsetsRef.current.paddingBottomRight[0],
-            overlayInsetsRef.current.paddingBottomRight[1]
-          ),
-        });
-
-        marker.addTo(layerGroup);
-        markersByIdRef.current.set(hotspot.id, { marker, approxCircle, risk });
-      }
-    }
-
-    for (const [id, entry] of markersByIdRef.current.entries()) {
-      if (!activeIds.has(id)) {
-        layerGroup.removeLayer(entry.marker);
-        if (entry.approxCircle) {
-          layerGroup.removeLayer(entry.approxCircle);
-        }
-        markersByIdRef.current.delete(id);
-      }
-    }
-  }, [map, hotspots, visible, mapZoom, rainUpdatedAt]);
-
-  // Render optional 3 km simulation scope boundary circle on the map
-  useEffect(() => {
-    if (!map) return;
-
-    const showSimCircle =
-      simulation.preset !== 'off' &&
-      simulation.scope === 'point' &&
-      simulation.center !== null;
-
-    if (!showSimCircle || !simulation.center) {
-      if (simCircleRef.current) {
-        simCircleRef.current.removeFrom(map);
-        simCircleRef.current = null;
-      }
-      return;
-    }
-
-    if (simCircleRef.current) {
-      simCircleRef.current.setLatLng([
-        simulation.center.lat,
-        simulation.center.lng,
-      ]);
-    } else {
-      simCircleRef.current = L.circle(
-        [simulation.center.lat, simulation.center.lng],
-        {
-          pane: HOTSPOT_PANE_NAME,
-          radius: FLOOD_RISK_CONFIG.simulation.radiusMeters,
-          color: '#dc2626',
-          weight: 2,
-          dashArray: '6 4',
-          opacity: 0.75,
-          fillColor: '#ef4444',
-          fillOpacity: 0.08,
           interactive: false,
-        }
-      ).addTo(map);
+        });
+        approxCircle.addTo(group);
+      }
+
+      marker.addTo(group);
+      markersByIdRef.current.set(hotspot.id, { marker, approxCircle, risk });
     }
-  }, [map, simulation]);
+  }, [map, hotspots, visible, rainUpdatedAt, livePosition, communityOverrides, onSubmitFeedback, onShowToast]);
 
   return null;
 }
