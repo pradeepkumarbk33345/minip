@@ -7,6 +7,7 @@ import { RouteOption } from './routing';
 import {
   DEFAULT_RAIN_SIMULATION,
   assessHotspotRisk,
+  calculateRouteRoadOverlap,
   classifyFloodScoreLabel,
   classifyRainLevel,
   evaluateRouteFloodRisk,
@@ -313,4 +314,132 @@ test('findNewlyActiveHotspotAhead only alerts for newly active hotspots ahead of
     ),
     null
   );
+});
+
+test('road geometry route overlap logic (along, crossing, parallel, and without geometry)', () => {
+  // Road geometry running North-South along lng 77.5900, length ~166 m
+  const roadGeometry: [number, number][] = [
+    [12.9700, 77.5900],
+    [12.9715, 77.5900],
+  ];
+
+  const geomHotspot = makeHotspot({
+    id: 'road-geom-hotspot',
+    name: 'Road Geometry Waterlogging',
+    lat: 12.97075,
+    lng: 77.5900,
+    locationQuality: 'road_matched',
+    locationErrorM: 30,
+    roadGeometry,
+  });
+
+  const assessedGeom = assessHotspotRisk(
+    geomHotspot,
+    makeRain({ rainLast1h: 12.0, rainLast3h: 22.0 }),
+    []
+  );
+
+  // 1. Route running ALONG the road (offset ~5m east)
+  // Distance to road is ~5 m <= 25 m, length is ~166 m >= 60 m
+  const routeAlong: RouteOption = {
+    id: 'route-along',
+    durationSeconds: 120,
+    distanceMeters: 170,
+    coordinates: [
+      [12.9700, 77.59004],
+      [12.9715, 77.59004],
+    ],
+  };
+
+  const overlapAlong = calculateRouteRoadOverlap(routeAlong.coordinates, roadGeometry);
+  assert.ok(overlapAlong.totalOverlapMeters >= 60, `Overlap should be >= 60m, got ${overlapAlong.totalOverlapMeters}`);
+
+  const evalAlong = evaluateRouteFloodRisk(routeAlong, [assessedGeom]);
+  assert.equal(evalAlong.matchedHotspots.length, 1);
+  assert.equal(evalAlong.matchedHotspots[0].assessed.hotspot.id, 'road-geom-hotspot');
+  assert.equal(evalAlong.riskyStretches.length, 1);
+  assert.deepEqual(evalAlong.riskyStretches[0].coordinates, roadGeometry);
+
+  // 2. Route CROSSING the road perpendicularly at a junction
+  // Crossing from lng 77.5890 to 77.5910 (East-West across lng 77.5900)
+  // The route is within 25 m only for about 50 m total (< 60 m requirement)
+  const routeCrossing: RouteOption = {
+    id: 'route-crossing',
+    durationSeconds: 120,
+    distanceMeters: 220,
+    coordinates: [
+      [12.97075, 77.5890],
+      [12.97075, 77.5910],
+    ],
+  };
+
+  const overlapCrossing = calculateRouteRoadOverlap(routeCrossing.coordinates, roadGeometry);
+  assert.ok(overlapCrossing.totalOverlapMeters < 60, `Crossing overlap should be < 60m, got ${overlapCrossing.totalOverlapMeters}`);
+
+  const evalCrossing = evaluateRouteFloodRisk(routeCrossing, [assessedGeom]);
+  assert.equal(evalCrossing.matchedHotspots.length, 0, 'Crossing route should NOT be marked as exposed');
+  assert.equal(evalCrossing.riskyStretches.length, 0);
+
+  // 3. PARALLEL road 80 m away
+  // Offset ~80 m East (approx 0.00074 deg lng)
+  const routeParallel: RouteOption = {
+    id: 'route-parallel',
+    durationSeconds: 120,
+    distanceMeters: 170,
+    coordinates: [
+      [12.9700, 77.59074],
+      [12.9715, 77.59074],
+    ],
+  };
+
+  const overlapParallel = calculateRouteRoadOverlap(routeParallel.coordinates, roadGeometry);
+  assert.equal(overlapParallel.totalOverlapMeters, 0, 'Parallel 80m route should have 0 overlap');
+
+  const evalParallel = evaluateRouteFloodRisk(routeParallel, [assessedGeom]);
+  assert.equal(evalParallel.matchedHotspots.length, 0, 'Parallel route should NOT be marked as exposed');
+
+  // 4. Hotspot with NO road geometry (road_matched uses 100m buffer)
+  const noGeomHotspot = makeHotspot({
+    id: 'no-geom-hotspot',
+    name: 'Point Hotspot',
+    lat: 12.97075,
+    lng: 77.5900,
+    locationQuality: 'road_matched',
+    locationErrorM: 30,
+    roadGeometry: undefined,
+  });
+
+  assert.equal(getRouteBufferMeters(noGeomHotspot), 100);
+
+  const assessedNoGeom = assessHotspotRisk(
+    noGeomHotspot,
+    makeRain({ rainLast1h: 12.0, rainLast3h: 22.0 }),
+    []
+  );
+
+  // Route passing 60m away (<= 100m buffer) -> should match
+  const routeWithin100m: RouteOption = {
+    id: 'route-within-100m',
+    durationSeconds: 120,
+    distanceMeters: 170,
+    coordinates: [
+      [12.9700, 77.59055], // ~60m away
+      [12.9715, 77.59055],
+    ],
+  };
+  const evalWithin = evaluateRouteFloodRisk(routeWithin100m, [assessedNoGeom]);
+  assert.equal(evalWithin.matchedHotspots.length, 1);
+
+  // Route passing 140m away (> 100m buffer) -> should NOT match
+  const routeBeyond100m: RouteOption = {
+    id: 'route-beyond-100m',
+    durationSeconds: 120,
+    distanceMeters: 170,
+    coordinates: [
+      [12.9700, 77.5913], // ~140m away
+      [12.9715, 77.5913],
+    ],
+  };
+  const evalBeyond = evaluateRouteFloodRisk(routeBeyond100m, [assessedNoGeom]);
+  assert.equal(evalBeyond.matchedHotspots.length, 0);
 });

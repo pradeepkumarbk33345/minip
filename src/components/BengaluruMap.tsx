@@ -13,6 +13,7 @@ import {
 } from '../config/floodRiskConfig';
 import { BENGALURU_LOCALITIES } from '../data/localities';
 import { WATERLOGGING_HOTSPOTS } from '../data/waterloggingRegister';
+import { useCommunityHotspots } from '../hooks/useCommunityHotspots';
 import { useDestinationSearch } from '../hooks/useDestinationSearch';
 import { useHotspotRain } from '../hooks/useHotspotRain';
 import { useLocalityWeather } from '../hooks/useLocalityWeather';
@@ -270,10 +271,17 @@ export function BengaluruMap() {
     refresh: refreshHotspotRain,
   } = useHotspotRain(WATERLOGGING_HOTSPOTS);
 
+  const {
+    communityData,
+    refreshCommunity,
+    submitFeedback,
+  } = useCommunityHotspots();
+
   const handleRefreshAllData = useCallback(() => {
     refreshWeather();
     refreshHotspotRain();
-  }, [refreshHotspotRain, refreshWeather]);
+    refreshCommunity();
+  }, [refreshHotspotRain, refreshWeather, refreshCommunity]);
 
   const {
     results: searchResults,
@@ -1282,6 +1290,19 @@ export function BengaluruMap() {
         visible={layerPrefs.showHotspots}
         rainUpdatedAt={hotspotRainUpdatedAt}
         simulation={rainSimulation}
+        livePosition={lastPosition}
+        communityOverrides={communityData?.overrides || {}}
+        onSubmitFeedback={async (hotspotId, type) => {
+          if (!lastPosition) return;
+          return await submitFeedback(
+            hotspotId,
+            type,
+            lastPosition.lat,
+            lastPosition.lng,
+            lastPosition.accuracy ?? 10
+          );
+        }}
+        onShowToast={showToast}
       />
 
       <RouteLayer

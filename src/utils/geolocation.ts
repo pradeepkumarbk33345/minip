@@ -138,19 +138,44 @@ export function formatAccuracyLabel(accuracyMeters: number): string {
 export function calculateDistanceMeters(
   a: { lat: number; lng: number },
   b: { lat: number; lng: number }
+): number;
+export function calculateDistanceMeters(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number
+): number;
+export function calculateDistanceMeters(
+  a: { lat: number; lng: number } | number,
+  b: { lat: number; lng: number } | number,
+  c?: number,
+  d?: number
 ): number {
+  let lat1: number, lng1: number, lat2: number, lng2: number;
+  if (typeof a === 'number') {
+    lat1 = a;
+    lng1 = b as number;
+    lat2 = c as number;
+    lng2 = d as number;
+  } else {
+    lat1 = a.lat;
+    lng1 = a.lng;
+    const p2 = b as { lat: number; lng: number };
+    lat2 = p2.lat;
+    lng2 = p2.lng;
+  }
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const R = 6371000;
-  const dLat = toRad(b.lat - a.lat);
-  const dLng = toRad(b.lng - a.lng);
-  const lat1 = toRad(a.lat);
-  const lat2 = toRad(b.lat);
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const rLat1 = toRad(lat1);
+  const rLat2 = toRad(lat2);
 
   const sinDLat = Math.sin(dLat / 2);
   const sinDLng = Math.sin(dLng / 2);
   const h =
     sinDLat * sinDLat +
-    Math.cos(lat1) * Math.cos(lat2) * sinDLng * sinDLng;
+    Math.cos(rLat1) * Math.cos(rLat2) * sinDLng * sinDLng;
 
   return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 }

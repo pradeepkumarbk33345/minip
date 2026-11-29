@@ -90,10 +90,20 @@ export const FLOOD_RISK_CONFIG = {
   routeBuffersMeters: {
     /** Exact intersection/underpass buffer (m) around a route polyline. */
     geocoded: 200,
+    /** Road-matched hotspot without road geometry uses a tighter 100 m buffer. */
+    roadMatched: 100,
     /** Wider buffer (m) for road-corridor hotspots spanning an arterial stretch. */
     corridor: 400,
     /** Upper cap (m) on approximate landmark uncertainty buffers so routes aren't over-flagged. */
     approximateMax: 1000,
+  },
+
+  /** Geometry-aware matching when a hotspot has a road polyline geometry. */
+  roadGeometryOverlap: {
+    /** Maximum distance (m) from a route to the road line to count as traveling along it. */
+    maxDistanceMeters: 25,
+    /** Minimum route distance (m) along the road line to count as exposed. Avoids junction cross-traffic. */
+    minOverlapMeters: 60,
   },
 
   /** Speed fraction retained on flagged road stretches (normalSpeed = route distance / OSRM duration). */

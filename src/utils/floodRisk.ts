@@ -7,6 +7,7 @@ import {
   RouteFloodSeverityLabel,
 } from '../config/floodRiskConfig';
 import {
+  distanceToPolylineMeters,
   nearestPolylinePointInfo,
   segmentLengthMeters,
   segmentMidpoint,
@@ -321,6 +322,9 @@ export function getRouteBufferMeters(hotspot: Hotspot): number {
   if (hotspot.isCorridor) {
     return FLOOD_RISK_CONFIG.routeBuffersMeters.corridor;
   }
+  if (hotspot.locationQuality === 'road_matched') {
+    return FLOOD_RISK_CONFIG.routeBuffersMeters.roadMatched;
+  }
   if (hotspot.locationQuality === 'geocoded') {
     return FLOOD_RISK_CONFIG.routeBuffersMeters.geocoded;
   }
@@ -328,6 +332,54 @@ export function getRouteBufferMeters(hotspot: Hotspot): number {
     hotspot.locationErrorM,
     FLOOD_RISK_CONFIG.routeBuffersMeters.approximateMax
   );
+}
+
+/**
+ * Calculates the overlap distance (m) where a route polyline runs along a road line.
+ * A route point is considered "along" the road if its distance to the road line is <= maxDistanceMeters (default 25 m).
+ */
+export function calculateRouteRoadOverlap(
+  routeCoordinates: readonly [number, number][],
+  roadGeometry: readonly [number, number][],
+  maxDistanceMeters: number = FLOOD_RISK_CONFIG.roadGeometryOverlap.maxDistanceMeters
+): {
+  totalOverlapMeters: number;
+  overlapCoordinates: [number, number][];
+} {
+  if (routeCoordinates.length < 2 || roadGeometry.length < 2) {
+    return { totalOverlapMeters: 0, overlapCoordinates: [] };
+  }
+
+  let totalOverlapMeters = 0;
+  const overlapCoordinates: [number, number][] = [];
+  const STEP_METERS = 10;
+
+  for (let i = 0; i < routeCoordinates.length - 1; i++) {
+    const a = routeCoordinates[i];
+    const b = routeCoordinates[i + 1];
+    const segLen = segmentLengthMeters(a, b);
+    if (segLen <= 0) continue;
+
+    const steps = Math.max(1, Math.ceil(segLen / STEP_METERS));
+    const stepLength = segLen / steps;
+
+    for (let s = 0; s < steps; s++) {
+      const frac = (s + 0.5) / steps;
+      const lat = a[0] + frac * (b[0] - a[0]);
+      const lng = a[1] + frac * (b[1] - a[1]);
+      const dist = distanceToPolylineMeters({ lat, lng }, roadGeometry);
+
+      if (dist <= maxDistanceMeters) {
+        totalOverlapMeters += stepLength;
+        overlapCoordinates.push([lat, lng]);
+      }
+    }
+  }
+
+  return {
+    totalOverlapMeters,
+    overlapCoordinates,
+  };
 }
 
 export function evaluateRouteFloodRisk(
@@ -343,26 +395,49 @@ export function evaluateRouteFloodRisk(
     nearestIndex: number;
     distanceMeters: number;
     bufferMeters: number;
+    geometryStretch?: [number, number][];
+    overlapMeters?: number;
   }[] = [];
 
   for (const assessed of activeHotspots) {
-    const bufferMeters = getRouteBufferMeters(assessed.hotspot);
-    const info = nearestPolylinePointInfo(assessed.hotspot, route.coordinates);
-    if (info.nearestIndex !== -1 && info.distanceMeters <= bufferMeters) {
-      nearEntries.push({
-        assessed,
-        nearestIndex: info.nearestIndex,
-        distanceMeters: info.distanceMeters,
-        bufferMeters,
-      });
+    if (assessed.hotspot.roadGeometry && assessed.hotspot.roadGeometry.length >= 2) {
+      // Geometry-aware matching: route is exposed if it runs along the road for >= 60m within 25m
+      const overlap = calculateRouteRoadOverlap(
+        route.coordinates,
+        assessed.hotspot.roadGeometry,
+        FLOOD_RISK_CONFIG.roadGeometryOverlap.maxDistanceMeters
+      );
+
+      if (overlap.totalOverlapMeters >= FLOOD_RISK_CONFIG.roadGeometryOverlap.minOverlapMeters) {
+        const info = nearestPolylinePointInfo(assessed.hotspot, route.coordinates);
+        nearEntries.push({
+          assessed,
+          nearestIndex: info.nearestIndex !== -1 ? info.nearestIndex : 0,
+          distanceMeters: Math.min(info.distanceMeters, 25),
+          bufferMeters: 25,
+          geometryStretch: assessed.hotspot.roadGeometry,
+          overlapMeters: overlap.totalOverlapMeters,
+        });
+      }
+    } else {
+      const bufferMeters = getRouteBufferMeters(assessed.hotspot);
+      const info = nearestPolylinePointInfo(assessed.hotspot, route.coordinates);
+      if (info.nearestIndex !== -1 && info.distanceMeters <= bufferMeters) {
+        nearEntries.push({
+          assessed,
+          nearestIndex: info.nearestIndex,
+          distanceMeters: info.distanceMeters,
+          bufferMeters,
+        });
+      }
     }
   }
 
   nearEntries.sort((a, b) => a.nearestIndex - b.nearestIndex);
 
-  // 2. Flag route segments whose midpoint lies within buffer of an active geocoded/corridor hotspot
+  // 2. Flag route segments for non-geometry hotspots (and approximate hotspots draw no stretch)
   const stretchEligible = nearEntries.filter(
-    (entry) => !entry.assessed.isApproximate
+    (entry) => !entry.geometryStretch && !entry.assessed.isApproximate
   );
 
   interface FlaggedSegment {
@@ -466,6 +541,27 @@ export function evaluateRouteFloodRisk(
       } else {
         current = null;
       }
+    }
+  }
+
+  // Add road geometry stretches (drawn along the road line instead of point buffer)
+  for (const entry of nearEntries) {
+    if (entry.geometryStretch) {
+      let geomLen = 0;
+      for (let g = 0; g < entry.geometryStretch.length - 1; g++) {
+        geomLen += segmentLengthMeters(
+          entry.geometryStretch[g],
+          entry.geometryStretch[g + 1]
+        );
+      }
+      mergedRaw.push({
+        hotspotIds: new Set([entry.assessed.hotspot.id]),
+        hotspotNames: new Set([entry.assessed.hotspot.name]),
+        risk: entry.assessed.risk as ActiveHotspotRiskLevel,
+        lengthMeters: Math.max(geomLen, entry.overlapMeters ?? 60),
+        coordinates: entry.geometryStretch,
+        endIndex: -1,
+      });
     }
   }
 

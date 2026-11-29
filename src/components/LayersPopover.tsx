@@ -15,6 +15,7 @@ import { RainSimulationState } from '../utils/floodRisk';
 import { AppViewMode, BasemapStyle, LayerPreferences } from '../utils/layerPrefs';
 import { ROAD_REPORT_META, RoadReportReason } from '../utils/reports';
 import { RAIN_INTENSITY_LEGEND, formatTimeHHMM } from '../utils/weather';
+import { getHotspots, getImportReport } from '../data/hotspotDatabase';
 import { Z_INDEX } from './layout/zIndex';
 
 const REPORT_LEGEND_ORDER: readonly RoadReportReason[] = [
@@ -252,6 +253,26 @@ export function LayersPanelContent({
                 }))
               }
             />
+          </div>
+
+          {/* Data import summary */}
+          <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50/80 p-2 text-[11px] text-slate-600">
+            <p className="font-semibold text-slate-800">
+              Data import
+            </p>
+            <p className="mt-0.5 text-slate-700">
+              {getHotspots().length} hotspots · {getImportReport().matchedToRegisterCount} road-matched · {getImportReport().newHotspotsCount} new{getImportReport().skippedRows.length > 0 ? ` · ${getImportReport().skippedRows.length} skipped` : ''} · updated from CSV
+            </p>
+            {getImportReport().duplicatesMergedCount > 0 && (
+              <p className="mt-0.5 text-[10px] text-slate-500">
+                {getImportReport().duplicatesMergedCount} duplicate points merged (within 50 m).
+              </p>
+            )}
+            {getImportReport().lowConfidenceCount > 0 && (
+              <p className="mt-0.5 text-[10px] text-slate-500">
+                {getImportReport().lowConfidenceCount} low-confidence matches treated as approximate.
+              </p>
+            )}
           </div>
         </div>
       )}

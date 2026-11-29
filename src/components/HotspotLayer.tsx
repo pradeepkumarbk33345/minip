@@ -10,11 +10,17 @@ import {
   isRiskActive,
 } from '../utils/floodRisk';
 import { formatTimeHHMM } from '../utils/weather';
-import { calculateDistanceMeters, GeoPoint } from '../utils/geolocation';
+import { calculateDistanceMeters, isValidCoordinate, GeoPoint } from '../utils/geolocation';
+import { Hotspot } from '../utils/hotspots';
 import { FeedbackType } from '../shared/hotspotFeedback';
 
 const HOTSPOT_PANE_NAME = 'hotspotPane';
 const HOTSPOT_PANE_Z_INDEX = '386';
+
+export type SubmitFeedbackFn = (
+  hotspotId: string,
+  type: FeedbackType
+) => Promise<{ message?: string } | void | undefined>;
 
 interface HotspotLayerProps {
   map: L.Map | null;
@@ -22,10 +28,10 @@ interface HotspotLayerProps {
   visible: boolean;
   rainUpdatedAt: Date | null;
   simulation: RainSimulationState;
-  livePosition: GeoPoint | null;
-  communityOverrides: Record<string, any>;
-  onSubmitFeedback: (hotspotId: string, type: FeedbackType) => Promise<void>;
-  onShowToast: (message: string) => void;
+  livePosition?: GeoPoint | null;
+  communityOverrides?: Record<string, any>;
+  onSubmitFeedback?: SubmitFeedbackFn;
+  onShowToast?: (message: string) => void;
 }
 
 const RISK_LABELS: Record<HotspotRiskLevel, string> = {
@@ -85,13 +91,26 @@ function formatTooltipText(assessed: AssessedHotspot): string {
   return hotspot.name;
 }
 
+function getLocationQualityLabel(hotspot: Hotspot): string {
+  if (hotspot.locationQuality === 'road_matched') {
+    if (hotspot.locationErrorM >= 150) {
+      return 'Low-confidence road match';
+    }
+    return 'Road-matched location';
+  }
+  if (hotspot.locationQuality === 'approximate') {
+    return 'Location approximate (±1.5 km)';
+  }
+  return 'Road-matched location';
+}
+
 function buildHotspotPopupElement(
   assessed: AssessedHotspot,
   rainUpdatedAt: Date | null,
-  livePosition: GeoPoint | null,
+  livePosition: GeoPoint | null | undefined,
   communityData: any,
-  onSubmitFeedback: (hotspotId: string, type: FeedbackType) => Promise<void>,
-  onShowToast: (message: string) => void
+  onSubmitFeedback?: SubmitFeedbackFn,
+  onShowToast?: (message: string) => void
 ): HTMLElement {
   const {
     hotspot,
@@ -113,13 +132,21 @@ function buildHotspotPopupElement(
 
   const title = document.createElement('h3');
   title.className = 'hotspot-popup-title';
-  title.textContent = hotspot.name;
+  const hasRoad = Boolean(hotspot.roadName && hotspot.roadName.trim().length > 0);
+  const roadAlreadyInName = hasRoad && hotspot.name.toLowerCase().includes(hotspot.roadName!.toLowerCase().trim());
+  title.textContent = hasRoad && !roadAlreadyInName
+    ? `${hotspot.roadName} — near ${hotspot.name}`
+    : hotspot.name;
 
   const sub = document.createElement('p');
   sub.className = 'hotspot-popup-sub';
   sub.textContent = `${hotspot.zone}${hotspot.isCorridor ? ' · Corridor' : ''}`;
 
-  header.append(title, sub);
+  const qualityBadge = document.createElement('p');
+  qualityBadge.className = 'hotspot-popup-quality text-[11px] font-medium text-slate-500 mt-0.5';
+  qualityBadge.textContent = getLocationQualityLabel(hotspot);
+
+  header.append(title, sub, qualityBadge);
   container.append(header);
 
   // Community badge & status
@@ -167,7 +194,10 @@ function buildHotspotPopupElement(
   feedbackWrap.append(feedbackHeading);
 
   const distance = livePosition
-    ? calculateDistanceMeters(livePosition.lat, livePosition.lng, hotspot.lat, hotspot.lng)
+    ? calculateDistanceMeters(
+        { lat: livePosition.lat, lng: livePosition.lng },
+        { lat: hotspot.lat, lng: hotspot.lng }
+      )
     : null;
   const isWithin300m = distance !== null && distance <= 300;
 
@@ -199,8 +229,16 @@ function buildHotspotPopupElement(
       btnYes.disabled = true;
       btnNo.disabled = true;
       btnFixed.disabled = true;
-      const res = await onSubmitFeedback(hotspot.id, type);
-      onShowToast(res.message);
+      if (onSubmitFeedback) {
+        const res = (await onSubmitFeedback(hotspot.id, type)) as
+          | { message?: string }
+          | undefined;
+        if (res && typeof res.message === 'string') {
+          onShowToast?.(res.message);
+        } else {
+          onShowToast?.('Feedback submitted. Thank you!');
+        }
+      }
     };
 
     btnYes.onclick = () => handleVote('still_floods');
@@ -300,8 +338,8 @@ export function HotspotLayer({
   visible,
   rainUpdatedAt,
   simulation,
-  livePosition,
-  communityOverrides,
+  livePosition = null,
+  communityOverrides = {},
   onSubmitFeedback,
   onShowToast,
 }: HotspotLayerProps) {

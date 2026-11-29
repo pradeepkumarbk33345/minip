@@ -11,6 +11,8 @@ export interface FeedbackItem {
   rainLast3h: number;
   createdAt: number; // timestamp ms
   distanceMeters: number;
+  lat?: number;
+  lng?: number;
   demo?: boolean;
 }
 

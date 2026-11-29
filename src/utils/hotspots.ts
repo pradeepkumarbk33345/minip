@@ -2,7 +2,7 @@ import { FLOOD_RISK_CONFIG, Susceptibility } from '../config/floodRiskConfig';
 import { isWithinBoundsBox } from './geo';
 import { isValidCoordinate } from './geolocation';
 
-export type HotspotLocationQuality = 'geocoded' | 'approximate';
+export type HotspotLocationQuality = 'road_matched' | 'geocoded' | 'approximate';
 
 export interface HotspotSourceLink {
   publisher: string;
@@ -31,6 +31,9 @@ export interface Hotspot {
   lastEventDate: string | null;
   events: HotspotEventSummary[];
   sources: HotspotSourceLink[];
+  roadName?: string;
+  osmWayId?: string;
+  roadGeometry?: [number, number][];
 }
 
 export interface RawRegisterSource {

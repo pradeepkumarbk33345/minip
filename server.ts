@@ -12,7 +12,7 @@ import {
   calculateFeedbackWeight,
 } from './src/shared/hotspotFeedback';
 import { COMMUNITY_CONFIG } from './src/shared/communityConfig';
-import { loadHotspots } from './src/utils/hotspots';
+import { getHotspots } from './src/data/hotspotDatabase';
 import { calculateDistanceMeters, isValidCoordinate } from './src/utils/geolocation';
 import { buildHotspotRainUrl, parseHotspotRainResponse, getRainCellForPoint } from './src/utils/hotspotRain';
 import { RoadReport, isReportActive } from './src/utils/reports';
@@ -75,17 +75,8 @@ function checkRateLimit(key: string): boolean {
   return true;
 }
 
-// Load original hotspots for coordinate reference
-let cachedOriginalHotspots: any[] = [];
-try {
-  const registerPath = path.resolve(process.cwd(), 'src/data/waterlogging_register.json');
-  if (fs.existsSync(registerPath)) {
-    const rawRegister = JSON.parse(fs.readFileSync(registerPath, 'utf-8'));
-    cachedOriginalHotspots = loadHotspots(rawRegister);
-  }
-} catch (err) {
-  console.error('[Server] Failed to load waterlogging register:', err);
-}
+// Load merged hotspots (client and server use the same list)
+let cachedOriginalHotspots = getHotspots();
 
 function getHotspotCoordinates(hotspotId: string, communityHotspots: any[]): { lat: number; lng: number; isSevere: boolean } | null {
   const orig = cachedOriginalHotspots.find((h) => h.id === hotspotId);
@@ -119,6 +110,9 @@ async function recomputeAndSaveAll(): Promise<void> {
 
   for (const hotspotId of allHotspotIds) {
     const coords = getHotspotCoordinates(hotspotId, store.communityHotspots);
+    if (!coords) {
+      console.warn(`[Server] Warning: Hotspot ID "${hotspotId}" in community data does not exist in merged hotspot database. Keeping override.`);
+    }
     const isSevere = coords ? coords.isSevere : false;
     const oldStatus = store.communityHotspots.find((h) => h.id === hotspotId)?.status || 'normal';
 
@@ -137,14 +131,20 @@ async function recomputeAndSaveAll(): Promise<void> {
 
   // Check for new community hotspots creation criteria:
   // >= 3 distinct devices report still_floods within 200m on >= 2 different rain days within 12 months
-  const stillFloodsFeedback = store.feedback.filter((f) => f.type === 'still_floods' && f.rainLast3h >= COMMUNITY_CONFIG.rainWeightThresholds.lightMm);
+  const stillFloodsFeedback = store.feedback.filter(
+    (f): f is FeedbackItem & { lat: number; lng: number } =>
+      f.type === 'still_floods' &&
+      f.rainLast3h >= COMMUNITY_CONFIG.rainWeightThresholds.lightMm &&
+      typeof f.lat === 'number' &&
+      typeof f.lng === 'number'
+  );
   // Group by rough grid or proximity (200m)
-  const candidateClusters: { lat: number; lng: number; items: FeedbackItem[] }[] = [];
+  const candidateClusters: { lat: number; lng: number; items: (FeedbackItem & { lat: number; lng: number })[] }[] = [];
 
   for (const f of stillFloodsFeedback) {
     let placed = false;
     for (const cluster of candidateClusters) {
-      if (calculateDistanceMeters(cluster.lat, cluster.lng, f.lat, f.lng) <= COMMUNITY_CONFIG.newHotspot.radiusMeters) {
+      if (calculateDistanceMeters(cluster, { lat: f.lat, lng: f.lng }) <= COMMUNITY_CONFIG.newHotspot.radiusMeters) {
         cluster.items.push(f);
         placed = true;
         break;
@@ -164,7 +164,7 @@ async function recomputeAndSaveAll(): Promise<void> {
     ) {
       // Check if a community hotspot already exists nearby
       const existingNear = store.communityHotspots.find(
-        (ch) => calculateDistanceMeters(ch.lat, ch.lng, cluster.lat, cluster.lng) <= COMMUNITY_CONFIG.newHotspot.radiusMeters
+        (ch) => calculateDistanceMeters({ lat: ch.lat, lng: ch.lng }, cluster) <= COMMUNITY_CONFIG.newHotspot.radiusMeters
       );
       if (!existingNear) {
         const avgLat = cluster.items.reduce((acc, cur) => acc + cur.lat, 0) / cluster.items.length;
@@ -281,7 +281,7 @@ app.post('/api/feedback', async (req, res) => {
       return res.status(404).json({ error: 'Unknown hotspot', code: 'unknown_hotspot' });
     }
 
-    const distanceMeters = calculateDistanceMeters(coords.lat, coords.lng, lat, lng);
+    const distanceMeters = calculateDistanceMeters({ lat: coords.lat, lng: coords.lng }, { lat, lng });
     if (distanceMeters > COMMUNITY_CONFIG.maxDistanceMeters) {
       return res.status(400).json({ error: `Too far from hotspot (${Math.round(distanceMeters)}m away; must be within 300m)`, code: 'too_far' });
     }
@@ -312,6 +312,8 @@ app.post('/api/feedback', async (req, res) => {
       rainLast3h,
       createdAt: now,
       distanceMeters: Math.round(distanceMeters),
+      lat,
+      lng,
     };
 
     if (existingIndex !== -1) {
@@ -363,6 +365,8 @@ if (isDemoAllowed) {
           rainLast3h,
           createdAt: now - i * 3600000,
           distanceMeters: 25,
+          lat: coords.lat,
+          lng: coords.lng,
           demo: true,
         });
       }

@@ -1,5 +1,6 @@
 import registerData from './waterlogging_register.json';
-import { Hotspot, loadHotspots } from '../utils/hotspots';
+import { Hotspot } from '../utils/hotspots';
+import { getHotspots } from './hotspotDatabase';
 
 export interface OpenDataNextItem {
   title: string;
@@ -39,4 +40,4 @@ export const WATERLOGGING_REGISTER_META: WaterloggingRegisterMeta = {
 };
 
 export const WATERLOGGING_HOTSPOTS: readonly Hotspot[] =
-  loadHotspots(registerData);
+  getHotspots();
